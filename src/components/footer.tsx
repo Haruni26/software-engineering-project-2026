@@ -1,5 +1,6 @@
 import TreesImage from '@/assets/img/trees.png';
 import type { TreeStyleType } from '@/types';
+import { useTranslation } from '@/contexts';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -20,11 +21,12 @@ const footerLinks = {
 		{ label: 'About the Area', href: '/about' },
 		{ label: 'Plan Your Visit', href: '/visit' },
 		{ label: 'Conservation', href: '/conservation' },
-		{ label: 'Accessibility', href: '/accessibility' },
+		{ label: 'Accessibility', href: '/legal/accessibility' },
 	],
 };
 
 const Footer = () => {
+	const { tr } = useTranslation();
 	const currentYear = new Date().getFullYear();
 
 	return (
@@ -32,32 +34,32 @@ const Footer = () => {
 			<div className='relative z-10 max-w-7xl mx-auto px-6 pt-16 pb-8 sm:px-10 lg:px-12'>
 				<div className='grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-x-8 gap-y-12'>
 					<div className='max-w-xs col-span-2 md:col-span-1'>
-						<Link to='/' className='select-none flex flex-col items-start justify-center gap-2 shrink-0 font-semibold text-xl! text-white nunito' aria-label='Woodland Conservation Area'>
-							Woodland Conservation Area
+						<Link to='/' className='select-none flex flex-col items-start justify-center gap-2 shrink-0 font-semibold text-xl! text-white nunito' aria-label={tr('Woodland Conservation Area')}>
+							{tr('Woodland Conservation Area')}
 						</Link>
 
-						<p className='mt-2 text-sm text-muted-green-500 leading-relaxed'>A special place for people, wildlife, and future generations.</p>
+						<p className='mt-2 text-sm text-muted-green-500 leading-relaxed'>{tr('A special place for people, wildlife, and future generations.')}</p>
 
 						<div className='mt-6 flex items-start gap-2 text-sm text-sage-200'>
 							<MapPin className='select-none size-5 mt-0.5 shrink-0 text-sage-300' />
 
 							<span>
-								St. Margaret&apos;s Bay
+								{tr('St. Margaret’s Bay')}
 								<br />
-								Nova Scotia, Canada
+								{tr('Nova Scotia, Canada')}
 							</span>
 						</div>
 					</div>
 
 					{Object.entries(footerLinks).map(([title, links]) => (
 						<div key={title}>
-							<h4 className='mb-5 font-extrabold text-sm text-muted-green-200 tracking-wide'>{title}</h4>
+							<h4 className='mb-5 font-extrabold text-sm text-muted-green-200 tracking-wide'>{tr(title)}</h4>
 
 							<ul className='space-y-3.5'>
 								{links.map((link, idx: number) => (
 									<li key={idx}>
 										<Link to={link?.href} className='group inline-flex items-center gap-1 text-sm text-muted-green-400 hover:text-white'>
-											{link?.label}
+											{tr(link.label)}
 											<ArrowUpRight className='size-3.5 transition-all opacity-0 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100' />
 										</Link>
 									</li>
@@ -68,19 +70,19 @@ const Footer = () => {
 				</div>
 
 				<div className='mt-10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-5 border-t border-white/15 text-center sm:text-left'>
-					<p className='text-xs text-muted-green-300'>Copyright &copy; {currentYear} Woodland Conservation Area. All rights reserved.</p>
+					<p className='text-xs text-muted-green-300'>&copy; {currentYear} {tr('Woodland Conservation Area')}. {tr('All rights reserved.')}</p>
 
 					<div className='flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-green-300'>
-						<Link to='/' className='hover:text-white'>
-							Privacy
+						<Link to='/legal/privacy' className='hover:text-white'>
+							{tr('Privacy')}
 						</Link>
 
-						<Link to='/' className='hover:text-white'>
-							Accessibility
+						<Link to='/legal/accessibility' className='hover:text-white'>
+							{tr('Accessibility')}
 						</Link>
 
 						<Link to='/contact' className='hover:text-white'>
-							Contact
+							{tr('Contact')}
 						</Link>
 					</div>
 				</div>

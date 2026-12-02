@@ -1,9 +1,11 @@
 import type { CardType } from '@/types';
+import { useTranslation } from '@/contexts';
 import { type FC } from 'react';
 import { Link } from 'react-router-dom';
 import { AudioButton } from './audio-button';
 
 const Card: FC<CardType> = ({ title, desc, to, image, audioTranslations }) => {
+	const { tr } = useTranslation();
 	return (
 		<article className='group overflow-hidden rounded-[23px] bg-sage-100 dark:bg-forest-600 bg-linear-to-b text-forest-950 dark:text-cream-50'>
 			<div className='select-none flex items-center justify-center overflow-hidden' aria-hidden='true'>
@@ -18,8 +20,8 @@ const Card: FC<CardType> = ({ title, desc, to, image, audioTranslations }) => {
 
 				<p className='max-w-47.5 mt-1 mb-2 text-sm sm:text-base leading-snug'>{desc}</p>
 
-				<Link to={to} className='select-none font-bold text-sm text-forest-700 dark:text-sage-300 decoration-2 underline underline-offset-2 hover:opacity-80'>
-					Explore {title}
+				<Link to={to} aria-label={`${tr('Discover more')}: ${title}`} className='select-none font-bold text-sm text-forest-700 dark:text-sage-300 decoration-2 underline underline-offset-2 hover:opacity-80'>
+					{tr('Discover more')}
 				</Link>
 			</div>
 		</article>

@@ -1,5 +1,6 @@
 import { useAudio, type LanguageType } from '@/contexts';
-import { createContext, useContext, type PropsWithChildren } from 'react';
+import { french } from '@/contexts/french';
+import { createContext, useContext, useEffect, type PropsWithChildren } from 'react';
 
 const english = {
 	siteName: 'Woodland Conservation Area',
@@ -61,6 +62,7 @@ interface TranslationContextValue {
 	language: LanguageType;
 	setLanguage: (language: LanguageType) => void;
 	t: (key: HeaderKeyType) => string;
+	tr: (english: string) => string;
 	textLanguage: (key: HeaderKeyType) => LanguageType;
 }
 
@@ -69,6 +71,14 @@ const TranslationContext = createContext<TranslationContextValue | undefined>(un
 const TranslationProvider = ({ children }: PropsWithChildren) => {
 	const { language, setLanguage } = useAudio();
 	const messages = headerTranslations[language];
+	const tr = (english: string) => language === 'fr' ? (french[english] ?? english) : english;
+
+	useEffect(() => {
+		document.documentElement.lang = language === 'fr' ? 'fr' : 'en';
+		document.title = language === 'fr' ? 'Aire de conservation Woodland | Explorez. Apprenez. Protégez.' : 'Woodland Conservation Area | Explore. Learn. Protect.';
+		const description = document.querySelector<HTMLMetaElement>('meta[name=description]');
+		if (description) description.content = language === 'fr' ? 'Explorez les forêts, la faune, les sentiers et le patrimoine naturel de la baie St. Margarets, en Nouvelle-Écosse.' : 'Explore the forests, wildlife, trails and natural heritage of St. Margaret\'s Bay, Nova Scotia.';
+	}, [language]);
 
 	return (
 		<TranslationContext.Provider
@@ -76,6 +86,7 @@ const TranslationProvider = ({ children }: PropsWithChildren) => {
 				language,
 				setLanguage,
 				t: (key) => messages[key] ?? english[key],
+				tr,
 				textLanguage: (key) => (messages[key] ? language : 'en'),
 			}}>
 			{children}

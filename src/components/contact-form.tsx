@@ -1,4 +1,5 @@
 import { Button } from '@/components/button';
+import { useTranslation } from '@/contexts';
 import { contactSchema, type ContactInput } from '@/schemas/contact';
 import { useState, type FormEvent } from 'react';
 import { z } from 'zod';
@@ -13,6 +14,7 @@ const fields = [
 const fieldClasses = 'w-full px-3 py-2 rounded-lg border border-forest-800/25 bg-cream-50 text-base text-forest-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700 aria-invalid:border-red-700 dark:border-cream-300/25 dark:bg-forest-800 dark:text-cream-50 dark:focus-visible:outline-cream-300 dark:aria-invalid:border-red-300';
 
 const ContactForm = ({ email }: { email: string | undefined }) => {
+	const { tr } = useTranslation();
 	const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string[]>>>({});
 
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -24,7 +26,7 @@ const ContactForm = ({ email }: { email: string | undefined }) => {
 
 		if (!result.success) {
 			const { fieldErrors } = z.flattenError(result.error);
-			setErrors(fieldErrors);
+			setErrors(Object.fromEntries(Object.entries(fieldErrors).map(([key, messages]) => [key, messages?.map(tr)])));
 			const firstInvalidField = fields.find(({ name }) => fieldErrors[name]?.length);
 			if (firstInvalidField) {
 				requestAnimationFrame(() => form.querySelector<HTMLElement>(`#contact-${firstInvalidField.name}`)?.focus());
@@ -34,7 +36,7 @@ const ContactForm = ({ email }: { email: string | undefined }) => {
 
 		setErrors({});
 		const { name, email: replyEmail, subject, message } = result.data;
-		const body = `${message}\r\n\r\nFrom: ${name}\r\nReply email: ${replyEmail}`;
+		const body = `${message}\r\n\r\n${tr('From:')} ${name}\r\n${tr('Reply email:')} ${replyEmail}`;
 		window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject.replace(/[\r\n]/g, ' '))}&body=${encodeURIComponent(body)}`;
 	};
 
@@ -56,7 +58,7 @@ const ContactForm = ({ email }: { email: string | undefined }) => {
 				return (
 					<div key={field.name} className='flex flex-col gap-1.5'>
 						<label htmlFor={id} className='text-sm font-bold'>
-							{field.label}
+							{tr(field.label)}
 						</label>
 						{field.name === 'message' ? (
 							<textarea {...inputProps} rows={5} minLength={10} />
@@ -73,9 +75,9 @@ const ContactForm = ({ email }: { email: string | undefined }) => {
 			})}
 
 			<div className='flex flex-col items-start gap-2'>
-				<Button type='submit' disabled={!email}>Open email draft</Button>
+				<Button type='submit' disabled={!email}>{tr('Open email draft')}</Button>
 				<p className='text-sm'>
-					{email ? 'Review and send your message in your email app.' : 'Email drafts are unavailable until a public inbox is configured.'}
+					{tr(email ? 'Review and send your message in your email app.' : 'Email drafts are unavailable until a public inbox is configured.')}
 				</p>
 			</div>
 		</form>

@@ -1,3 +1,4 @@
+import { useTranslation } from '@/contexts';
 import { PageHero } from '@/components';
 import { cn } from '@/lib';
 import { Link } from 'react-router-dom';
@@ -18,9 +19,6 @@ type Habitat = {
 	animals: Animal[];
 };
 
-// TODO: audio and translations. Every string below is English-only for now.
-// Keeping the copy in data makes it easy to swap in French / Mi'kmaq text and
-// to attach an <AudioButton /> to each habitat intro and animal description.
 const habitats: Habitat[] = [
 	{
 		id: 'in-the-trees',
@@ -128,22 +126,22 @@ const focusOnPage = 'focus-visible:outline-2 focus-visible:outline-offset-2 focu
 const focusOnDark = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50';
 
 export const AnimalsPage = () => {
+	const { tr } = useTranslation();
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
-			<PageHero title='Animals of the woodland' description='From the treetops to the stream bank, the woodland is full of animals going about their day. Learn who they are and how to share the space.' backgroundImage='https://images.unsplash.com/photo-1591605229866-b2afc2d02cb9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D' />
+			<PageHero title={tr("Animals of the woodland")} description={tr("From the treetops to the stream bank, the woodland is full of animals going about their day. Learn who they are and how to share the space.")} backgroundImage='https://images.unsplash.com/photo-1591605229866-b2afc2d02cb9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D' />
 
 			<section aria-labelledby='animals-intro' className={shell}>
 				<div className='flex flex-col gap-6'>
 					<h2 id='animals-intro' className={sectionHeading}>
-						Who lives in the woodland
-					</h2>
-					<p className={bodyCopy}>The forest around St. Margaret’s Bay has layers, and each one has its own residents. Pick a layer to see who lives there, what to look for, and when you’re most likely to spot them.</p>
-					<nav aria-label='Jump to a habitat'>
+						{tr("Who lives in the woodland")}</h2>
+					<p className={bodyCopy}>{tr("The forest around St. Margaret’s Bay has layers, and each one has its own residents. Pick a layer to see who lives there, what to look for, and when you’re most likely to spot them.")}</p>
+					<nav aria-label={tr("Jump to a habitat")}>
 						<ul className='flex flex-col gap-3 sm:flex-row sm:flex-wrap'>
 							{habitats.map((habitat) => (
 								<li key={habitat.id}>
 									<a href={`#${habitat.id}`} className={cn('btn btn-primary w-full min-h-11 sm:w-auto', focusOnPage)}>
-										{habitat.title}
+										{tr(habitat.title)}
 									</a>
 								</li>
 							))}
@@ -157,24 +155,24 @@ export const AnimalsPage = () => {
 					<div className={cn('grid grid-cols-1 gap-8 p-6', 'rounded-4xl bg-sage-100 text-forest-950', 'sm:p-8 lg:grid-cols-5 lg:gap-10 lg:p-10', 'dark:bg-forest-600 dark:text-cream-50')}>
 						<div className='flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-2 lg:self-start'>
 							<h2 id={`${habitat.id}-heading`} className={sectionHeading}>
-								{habitat.title}
+								{tr(habitat.title)}
 							</h2>
-							<p className={bodyCopy}>{habitat.intro}</p>
+							<p className={bodyCopy}>{tr(habitat.intro)}</p>
 						</div>
 
 						<ul className='flex flex-col gap-4 lg:col-span-3'>
 							{habitat.animals.map((animal) => (
-								<li key={animal.name} className={cn('p-5', 'rounded-xl border-l-4 bg-cream-100/85', 'sm:p-6', 'dark:bg-forest-800/90', habitat.accent)}>
-									<h3 className='nunito'>{animal.name}</h3>
-									<p className='mt-2 text-base leading-relaxed'>{animal.about}</p>
+								<li key={tr(animal.name)} className={cn('p-5', 'rounded-xl border-l-4 bg-cream-100/85', 'sm:p-6', 'dark:bg-forest-800/90', habitat.accent)}>
+									<h3 className='nunito'>{tr(animal.name)}</h3>
+									<p className='mt-2 text-base leading-relaxed'>{tr(animal.about)}</p>
 									<dl className={cn('flex flex-col gap-3 mt-4 pt-4', 'border-t border-forest-800/15', 'text-base leading-relaxed text-forest-800', 'sm:flex-row sm:gap-8', 'dark:border-cream-300/20 dark:text-muted-green-400')}>
 										<div className='sm:flex-1'>
-											<dt className='font-bold'>Look for</dt>
-											<dd>{animal.lookFor}</dd>
+											<dt className='font-bold'>{tr("Look for")}</dt>
+											<dd>{tr(animal.lookFor)}</dd>
 										</div>
 										<div className='sm:flex-1'>
-											<dt className='font-bold'>Best time</dt>
-											<dd>{animal.bestTime}</dd>
+											<dt className='font-bold'>{tr("Best time")}</dt>
+											<dd>{tr(animal.bestTime)}</dd>
 										</div>
 									</dl>
 								</li>
@@ -188,23 +186,21 @@ export const AnimalsPage = () => {
 				<div className={cn('flex flex-col gap-8 p-6', 'rounded-4xl border border-transparent bg-forest-800 text-cream-50', 'sm:p-8 lg:p-10', 'dark:border-cream-300/20 dark:bg-forest-950')}>
 					<div className='flex flex-col gap-4'>
 						<h2 id='respect-heading' className={sectionHeading}>
-							Meeting wildlife respectfully
-						</h2>
-						<p className={bodyCopy}>Most animals hear you long before you see them. A few simple habits keep them safe and keep your visit calm.</p>
+							{tr("Meeting wildlife respectfully")}</h2>
+						<p className={bodyCopy}>{tr("Most animals hear you long before you see them. A few simple habits keep them safe and keep your visit calm.")}</p>
 					</div>
 
 					<ul className='grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2'>
 						{visitorTips.map((tip) => (
-							<li key={tip.title} className='pt-4 border-t border-cream-300/20'>
-								<h3 className='text-xl font-bold tracking-tight'>{tip.title}</h3>
-								<p className='mt-2 text-base leading-relaxed'>{tip.text}</p>
+							<li key={tr(tip.title)} className='pt-4 border-t border-cream-300/20'>
+								<h3 className='text-xl font-bold tracking-tight'>{tr(tip.title)}</h3>
+								<p className='mt-2 text-base leading-relaxed'>{tr(tip.text)}</p>
 							</li>
 						))}
 					</ul>
 
 					<Link to='/trees' className={cn('btn btn-secondary w-full min-h-13 md:w-auto md:self-start', focusOnDark)}>
-						Meet the trees
-					</Link>
+						{tr("Meet the trees")}</Link>
 				</div>
 			</section>
 		</main>

@@ -47,7 +47,7 @@ const AudioProvider: FC<PropsWithChildren> = ({ children }) => {
 
 		try {
 			const storedLanguage = window.localStorage.getItem(AUDIO_LANGUAGE_STORAGE_KEY);
-			return storedLanguage === 'en' || storedLanguage === 'fr' || storedLanguage === 'mic' ? storedLanguage : 'en';
+			return storedLanguage === 'en' || storedLanguage === 'fr' ? storedLanguage : 'en';
 		} catch {
 			return 'en';
 		}

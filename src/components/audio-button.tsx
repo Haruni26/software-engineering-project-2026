@@ -1,5 +1,5 @@
 import { Button } from '@/components';
-import { useAudio, type AudioSourcesType, type TranslationsType } from '@/contexts';
+import { useAudio, useTranslation, type AudioSourcesType, type TranslationsType } from '@/contexts';
 import { cn } from '@/lib';
 import { Pause, Play, Volume2 } from 'lucide-react';
 import { motion, useReducedMotion, useTransform } from 'motion/react';
@@ -18,6 +18,7 @@ interface AudioButtonProps {
 
 const AudioButton: FC<AudioButtonProps> = ({ text, translations, sources, className, label }) => {
 	const { activeButton, progress, language, isPlaying, isPaused, isMuted, play, pause, resume, stop } = useAudio();
+	const { tr } = useTranslation();
 	const reduceMotion = useReducedMotion();
 	const id = useId();
 
@@ -25,7 +26,7 @@ const AudioButton: FC<AudioButtonProps> = ({ text, translations, sources, classN
 	const isActive = activeButton === id;
 	const isReading = isActive && isPlaying;
 	const isPausedHere = isActive && isPaused;
-	const action = isReading ? 'Pause reading' : isPausedHere ? 'Resume reading' : (label ?? 'Read aloud');
+	const action = tr(isReading ? 'Pause reading' : isPausedHere ? 'Resume reading' : (label ?? 'Read aloud'));
 	const description = translations?.[language] || text;
 
 	useEffect(() => () => stop(id), [id, stop]);

@@ -1,3 +1,4 @@
+import { useTranslation } from '@/contexts';
 import { Link } from "react-router-dom";
 import { PageHero } from "@/components";
 import { cn } from "@/lib";
@@ -20,9 +21,6 @@ type TreeGroup = {
   trees: Tree[];
 };
 
-// TODO: audio and translations. Every string below is English-only for now.
-// Keeping the copy in data makes it easy to swap in French / Mi'kmaq text and
-// to attach an <AudioButton /> to each group intro and tree description.
 const treeGroups: TreeGroup[] = [
   {
     id: "evergreens",
@@ -132,24 +130,21 @@ const focusOnDark =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50";
 
 const TreesPage = () => {
+	const { tr } = useTranslation();
   return (
     <main className="main text-forest-950 dark:text-cream-50">
       <PageHero
-        title="Trees"
-        description="Get to know the trees of the Acadian forest around St. Margaret’s Bay, and learn how to tell them apart."
+        title={tr("Trees")}
+        description={tr("Get to know the trees of the Acadian forest around St. Margaret’s Bay, and learn how to tell them apart.")}
         backgroundImage="https://images.unsplash.com/photo-1604244151622-42ffc3b61bb2?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
       />
       <section aria-labelledby="trees-intro" className={shell}>
         <div className="flex flex-col gap-6">
           <h2 id="trees-intro" className={sectionHeading}>
-            Reading the forest
-          </h2>
+            {tr("Reading the forest")}</h2>
           <p className={bodyCopy}>
-            Telling trees apart is easier than it looks. Start with the needles
-            or leaves, then check the bark. A few of the most common trees in
-            the woodland are below.
-          </p>
-          <nav aria-label="Jump to a group of trees">
+            {tr("Telling trees apart is easier than it looks. Start with the needles or leaves, then check the bark. A few of the most common trees in the woodland are below.")}</p>
+          <nav aria-label={tr("Jump to a group of trees")}>
             <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {treeGroups.map((group) => (
                 <li key={group.id}>
@@ -160,7 +155,7 @@ const TreesPage = () => {
                       focusOnPage,
                     )}
                   >
-                    {group.title}
+                    {tr(group.title)}
                   </a>
                 </li>
               ))}
@@ -186,15 +181,15 @@ const TreesPage = () => {
           >
             <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-2 lg:self-start">
               <h2 id={`${group.id}-heading`} className={sectionHeading}>
-                {group.title}
+                {tr(group.title)}
               </h2>
-              <p className={bodyCopy}>{group.intro}</p>
+              <p className={bodyCopy}>{tr(group.intro)}</p>
             </div>
 
             <ul className="flex flex-col gap-4 lg:col-span-3">
               {group.trees.map((tree) => (
                 <li
-                  key={tree.name}
+                  key={tr(tree.name)}
                   className={cn(
                     "p-5",
                     "rounded-xl border-l-4 bg-cream-100/85",
@@ -203,8 +198,8 @@ const TreesPage = () => {
                     group.accent,
                   )}
                 >
-                  <h3 className="nunito">{tree.name}</h3>
-                  <p className="mt-2 text-base leading-relaxed">{tree.about}</p>
+                  <h3 className="nunito">{tr(tree.name)}</h3>
+                  <p className="mt-2 text-base leading-relaxed">{tr(tree.about)}</p>
                   <dl
                     className={cn(
                       "flex flex-col gap-3 mt-4 pt-4",
@@ -215,12 +210,12 @@ const TreesPage = () => {
                     )}
                   >
                     <div className="sm:flex-1">
-                      <dt className="font-bold">{group.leafLabel}</dt>
-                      <dd>{tree.leaves}</dd>
+                      <dt className="font-bold">{tr(group.leafLabel)}</dt>
+                      <dd>{tr(tree.leaves)}</dd>
                     </div>
                     <div className="sm:flex-1">
-                      <dt className="font-bold">Bark</dt>
-                      <dd>{tree.bark}</dd>
+                      <dt className="font-bold">{tr("Bark")}</dt>
+                      <dd>{tr(tree.bark)}</dd>
                     </div>
                   </dl>
                 </li>
@@ -241,24 +236,21 @@ const TreesPage = () => {
         >
           <div className="flex flex-col gap-4">
             <h2 id="seasons-heading" className={sectionHeading}>
-              What to look for through the year
-            </h2>
+              {tr("What to look for through the year")}</h2>
             <p className={bodyCopy}>
-              The same trail looks different in every season. Come back and see
-              how many of these trees you can name.
-            </p>
+              {tr("The same trail looks different in every season. Come back and see how many of these trees you can name.")}</p>
           </div>
 
           <ul className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-4">
             {seasons.map((season) => (
               <li
-                key={season.title}
+                key={tr(season.title)}
                 className="pt-4 border-t border-cream-300/20"
               >
                 <h3 className="text-xl font-bold tracking-tight">
-                  {season.title}
+                  {tr(season.title)}
                 </h3>
-                <p className="mt-2 text-base leading-relaxed">{season.text}</p>
+                <p className="mt-2 text-base leading-relaxed">{tr(season.text)}</p>
               </li>
             ))}
           </ul>
@@ -270,8 +262,7 @@ const TreesPage = () => {
               focusOnDark,
             )}
           >
-            Meet the animals
-          </Link>
+            {tr("Meet the animals")}</Link>
         </div>
       </section>
     </main>

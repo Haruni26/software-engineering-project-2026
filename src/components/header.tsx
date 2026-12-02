@@ -19,12 +19,11 @@ const NAV_LINKS = [
 const LANGUAGES = [
 	{ label: 'English', code: 'en' },
 	{ label: 'Français', code: 'fr' },
-	{ label: "Mi'kmaw", code: 'mic' },
 ] as const;
 
 const Header = () => {
 	const { isMuted, error, toggleMute } = useAudio();
-	const { language, setLanguage, t, textLanguage } = useTranslation();
+	const { language, setLanguage, t, tr, textLanguage } = useTranslation();
 	const { cycleTheme, isDarkMode, theme } = useTheme();
 	const languageMenuRef = useRef<HTMLDivElement>(null);
 
@@ -215,7 +214,7 @@ const Header = () => {
 			</nav>
 
 			<div role='status' className='fixed inset-x-4 bottom-6 mx-auto w-fit max-w-[calc(100%-2rem)] xl:absolute xl:top-full xl:bottom-auto xl:mt-2'>
-				{error && <p className='rounded-xl bg-cream-50 px-4 py-2 text-sm font-semibold text-forest-800 shadow-md'>{error}</p>}
+				{error && <p className='rounded-xl bg-cream-50 px-4 py-2 text-sm font-semibold text-forest-800 shadow-md'>{tr(error)}</p>}
 			</div>
 		</motion.header>
 	);

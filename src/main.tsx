@@ -1,7 +1,7 @@
 import '@/assets/css/index.css';
 import { Footer, Header, ScrollToTop } from '@/components';
 import { AudioProvider, ThemeProvider, TranslationProvider } from '@/contexts';
-import { AboutPage, AnimalsPage, ContactPage, ExplorePage, LandingPage, TreesPage } from '@/pages';
+import { AboutPage, AnimalQuizPage, AnimalsPage, ContactPage, ExplorePage, KidsPage, LandingPage, LegalPage, NatureMatchingPage, TalkingTreesPage, TreesPage, VisitPage } from '@/pages';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
@@ -21,16 +21,16 @@ createRoot(root!).render(
 							<Route path='/explore' element={<ExplorePage />} />
 							<Route path='/animals' element={<AnimalsPage />} />
 							<Route path='/trees' element={<TreesPage />} />
-							<Route path='/visit' element={<LandingPage />} />
-							<Route path='/kids' element={<LandingPage />} />
-							<Route path='/kids/talking-trees' element={<LandingPage />} />
-							<Route path='/kids/nature-matching' element={<LandingPage />} />
-							<Route path='/kids/animal-quiz' element={<LandingPage />} />
+							<Route path='/visit' element={<VisitPage />} />
+							<Route path='/kids' element={<KidsPage />} />
+							<Route path='/kids/talking-trees' element={<TalkingTreesPage />} />
+							<Route path='/kids/nature-matching' element={<NatureMatchingPage />} />
+							<Route path='/kids/animal-quiz' element={<AnimalQuizPage />} />
 							<Route path='/about' element={<AboutPage />} />
 							<Route path='/conservation' element={<LandingPage />} />
 							<Route path='/contact' element={<ContactPage />} />
-							<Route path='/legal/privacy' element={<LandingPage />} />
-							<Route path='/legal/accessibility' element={<LandingPage />} />
+							<Route path='/legal/privacy' element={<LegalPage kind='privacy' />} />
+							<Route path='/legal/accessibility' element={<LegalPage kind='accessibility' />} />
 						</Routes>
 
 						<Footer />

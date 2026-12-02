@@ -1,3 +1,4 @@
+import { useTranslation } from '@/contexts';
 import { Link } from "react-router-dom";
 import { PageHero } from "@/components";
 import { cn } from "@/lib";
@@ -13,9 +14,6 @@ type TeamRole = {
   about: string;
 };
 
-// TODO: audio and translations. Every string below is English-only for now.
-// Keeping the copy in data makes it easy to swap in French / Mi'kmaq text and
-// to attach an <AudioButton /> to each block of copy.
 const careItems: CareItem[] = [
   {
     title: "The forest",
@@ -67,27 +65,22 @@ const focusOnDark =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50";
 
 const AboutPage = () => {
+	const { tr } = useTranslation();
   return (
     <main className="main text-forest-950 dark:text-cream-50">
       <PageHero
-        title="About"
-        description="Learn about the woodland, the people who look after it, and why St. Margaret’s Bay is worth protecting."
+        title={tr("About")}
+        description={tr("Learn about the woodland, the people who look after it, and why St. Margaret’s Bay is worth protecting.")}
       />
 
       <section aria-labelledby="about-intro" className={shell}>
         <div className="flex flex-col gap-6">
           <h2 id="about-intro" className={sectionHeading}>
-            A woodland on the bay
-          </h2>
+            {tr("A woodland on the bay")}</h2>
           <p className={bodyCopy}>
-            Woodland Conservation Area protects forest, streams, and wetlands on
-            the shore of St. Margaret’s Bay, a short drive west of Halifax on
-            Nova Scotia’s Atlantic coast.
-          </p>
+            {tr("Woodland Conservation Area protects forest, streams, and wetlands on the shore of St. Margaret’s Bay, a short drive west of Halifax on Nova Scotia’s Atlantic coast.")}</p>
           <p className={bodyCopy}>
-            It is a place to walk, listen, and learn, for families, visitors,
-            and anyone curious about the Acadian forest.
-          </p>
+            {tr("It is a place to walk, listen, and learn, for families, visitors, and anyone curious about the Acadian forest.")}</p>
           <p
             className={cn(
               "max-w-xl pl-4",
@@ -96,10 +89,7 @@ const AboutPage = () => {
               "dark:border-sage-300 dark:text-muted-green-400",
             )}
           >
-            St. Margaret’s Bay is part of Mi’kma’ki, the ancestral and unceded
-            territory of the Mi’kmaq. We are grateful to care for and learn from
-            this land.
-          </p>
+            {tr("St. Margaret’s Bay is part of Mi’kma’ki, the ancestral and unceded territory of the Mi’kmaq. We are grateful to care for and learn from this land.")}</p>
         </div>
       </section>
 
@@ -114,18 +104,15 @@ const AboutPage = () => {
         >
           <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-2 lg:self-start">
             <h2 id="care-heading" className={sectionHeading}>
-              What we look after
-            </h2>
+              {tr("What we look after")}</h2>
             <p className={bodyCopy}>
-              The land is a patchwork of forest, water, and rock, and every part
-              of it depends on the others.
-            </p>
+              {tr("The land is a patchwork of forest, water, and rock, and every part of it depends on the others.")}</p>
           </div>
 
           <ul className="flex flex-col gap-4 lg:col-span-3">
             {careItems.map((item) => (
               <li
-                key={item.title}
+                key={tr(item.title)}
                 className={cn(
                   "p-5",
                   "rounded-xl border-l-4 border-sage-500 bg-cream-100/85",
@@ -133,8 +120,8 @@ const AboutPage = () => {
                   "dark:bg-forest-800/90",
                 )}
               >
-                <h3 className="nunito">{item.title}</h3>
-                <p className="mt-2 text-base leading-relaxed">{item.text}</p>
+                <h3 className="nunito">{tr(item.title)}</h3>
+                <p className="mt-2 text-base leading-relaxed">{tr(item.text)}</p>
               </li>
             ))}
           </ul>
@@ -145,27 +132,24 @@ const AboutPage = () => {
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-4">
             <h2 id="team-heading" className={sectionHeading}>
-              Meet the team
-            </h2>
+              {tr("Meet the team")}</h2>
             <p className={bodyCopy}>
-              A small group of stewards, educators, and volunteers looks after
-              the woodland and welcomes everyone who visits.
-            </p>
+              {tr("A small group of stewards, educators, and volunteers looks after the woodland and welcomes everyone who visits.")}</p>
           </div>
 
           <ul className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
             {team.map((member) => (
               <li
-                key={member.role}
+                key={tr(member.role)}
                 className="pt-4 border-t border-forest-800/15 dark:border-cream-300/20"
               >
-                <h3 className="nunito">{member.role}</h3>
+                <h3 className="nunito">{tr(member.role)}</h3>
                 {member.name && (
                   <p className="mt-1 text-base font-bold text-forest-800 dark:text-muted-green-400">
                     {member.name}
                   </p>
                 )}
-                <p className="mt-2 text-base leading-relaxed">{member.about}</p>
+                <p className="mt-2 text-base leading-relaxed">{tr(member.about)}</p>
               </li>
             ))}
           </ul>
@@ -183,12 +167,9 @@ const AboutPage = () => {
         >
           <div className="flex flex-col gap-4">
             <h2 id="visit-heading" className={sectionHeading}>
-              Come and see it for yourself
-            </h2>
+              {tr("Come and see it for yourself")}</h2>
             <p className={bodyCopy}>
-              The trails are open to everyone. Plan your visit, or get in touch
-              if you have a question.
-            </p>
+              {tr("The trails are open to everyone. Plan your visit, or get in touch if you have a question.")}</p>
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -199,8 +180,7 @@ const AboutPage = () => {
                 focusOnDark,
               )}
             >
-              Plan your visit
-            </Link>
+              {tr("Plan your visit")}</Link>
             <Link
               to="/contact"
               className={cn(
@@ -208,8 +188,7 @@ const AboutPage = () => {
                 focusOnDark,
               )}
             >
-              Contact us
-            </Link>
+              {tr("Contact us")}</Link>
           </div>
         </div>
       </section>

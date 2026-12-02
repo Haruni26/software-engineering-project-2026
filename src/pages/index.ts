@@ -4,3 +4,6 @@ export * from '@/pages/contact';
 export * from '@/pages/explore';
 export * from '@/pages/landing';
 export * from '@/pages/trees';
+export * from '@/pages/kids';
+export * from '@/pages/visit';
+export * from '@/pages/legal';
