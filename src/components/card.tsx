@@ -12,13 +12,13 @@ const Card: FC<CardType> = ({ title, desc, to, image, audioTranslations }) => {
 
 			<div className='min-h-36 p-4 sm:p-5 rounded-t-[23px] bg-cream-100/85 dark:bg-forest-800/90'>
 				<div className='flex items-center justify-between gap-2'>
-					<h2 className='font-black text-2xl tracking-tight nunito'>{title}</h2>
+					<h2 className='font-normal text-2xl tracking-tight nunito'>{title}</h2>
 					<AudioButton className='size-9' text={`${title}. ${desc}`} translations={audioTranslations} />
 				</div>
 
-				<p className='max-w-47.5 mt-1 mb-2 text-sm sm:text-base leading-snug'>{desc}</p>
+				<p className='max-w-47.5 mt-1 mb-2 text-sm sm:text-base leading-[1.2]'>{desc}</p>
 
-				<Link to={to} className='select-none font-bold text-sm text-forest-700 dark:text-sage-300 decoration-2 underline underline-offset-2 hover:opacity-80'>
+				<Link to={to} className='select-none font-normal text-sm text-forest-700 dark:text-sage-300 decoration-2 underline underline-offset-2 hover:opacity-80'>
 					Explore {title}
 				</Link>
 			</div>
