@@ -1,10 +1,11 @@
 import TreeIcon from '@/assets/img/tree-icon.png';
-import { useAudio, useTextSize, useTheme, useTranslation } from '@/contexts';
+import { useAudio, useTextSize, useTranslation } from '@/contexts';
 import { cn } from '@/lib';
-import { ChevronDown, Globe2, Moon, Sun, SunMoon, Volume2, VolumeX } from 'lucide-react';
+import { ChevronDown, Globe2, Volume2, VolumeX } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { ThemeToggle } from './theme-toggle';
 
 const NAV_LINKS = [
 	{ to: '/', label: 'home' },
@@ -25,7 +26,6 @@ const LANGUAGES = [
 const Header = () => {
 	const { isMuted, error, toggleMute } = useAudio();
 	const { language, setLanguage, t, textLanguage } = useTranslation();
-	const { cycleTheme, isDarkMode, theme } = useTheme();
 	const { canDecrease, canIncrease, decrease, increase, reset } = useTextSize();
 	const languageMenuRef = useRef<HTMLDivElement>(null);
 
@@ -34,7 +34,6 @@ const Header = () => {
 	const [isNavOpen, setIsNavOpen] = useState<boolean>(false);
 
 	const navigationAction = isNavOpen ? 'closeNavigation' : 'openNavigation';
-	const themeAction = theme === 'system' ? 'lightTheme' : theme === 'light' ? 'darkTheme' : 'systemTheme';
 	const audioAction = isMuted ? 'unmute' : 'mute';
 
 	const selectLanguage = (selectedLanguage: (typeof LANGUAGES)[number]) => {
@@ -201,24 +200,21 @@ const Header = () => {
 						</div>
 
 						<div role='group' aria-label='Text size' className='flex items-center gap-2'>
-	<button type='button' onClick={decrease} disabled={!canDecrease} aria-label='Decrease text size' className='btn btn-primary btn-icon min-h-10'>
-		<span aria-hidden='true'>A−</span>
-	</button>
+							<button type='button' onClick={decrease} disabled={!canDecrease} aria-label='Decrease text size' className='btn btn-primary btn-icon min-h-10'>
+								<span aria-hidden='true'>A−</span>
+							</button>
 
-	<button type='button' onClick={reset} aria-label='Reset text size' className='btn btn-primary btn-icon min-h-10'>
-		<span aria-hidden='true'>A</span>
-	</button>
+							<button type='button' onClick={reset} aria-label='Reset text size' className='btn btn-primary btn-icon min-h-10'>
+								<span aria-hidden='true'>A</span>
+							</button>
 
-	<button type='button' onClick={increase} disabled={!canIncrease} aria-label='Increase text size' className='btn btn-primary btn-icon min-h-10'>
-		<span aria-hidden='true'>A+</span>
-	</button>
-</div>
+							<button type='button' onClick={increase} disabled={!canIncrease} aria-label='Increase text size' className='btn btn-primary btn-icon min-h-10'>
+								<span aria-hidden='true'>A+</span>
+							</button>
+						</div>
+
 						<div className='flex items-center gap-2'>
-							<motion.button type='button' onClick={cycleTheme} aria-label={t(themeAction)} lang={textLanguage(themeAction)} className='btn btn-primary btn-icon min-h-10' whileTap={{ scale: 0.9 }}>
-								<motion.span animate={{ rotate: theme === 'system' ? 0 : isDarkMode ? 0 : 360 }} transition={{ duration: 0.3 }}>
-									{theme === 'system' ? <SunMoon aria-hidden='true' className='size-5 shrink-0' /> : isDarkMode ? <Moon aria-hidden='true' className='size-5 shrink-0' /> : <Sun aria-hidden='true' className='size-5 shrink-0' />}
-								</motion.span>
-							</motion.button>
+							<ThemeToggle />
 
 							<motion.button type='button' onClick={toggleMute} className='btn btn-primary btn-icon min-h-10' aria-label={t(audioAction)} title={t(audioAction)} lang={textLanguage(audioAction)} whileTap={{ scale: 0.9 }}>
 								{isMuted ? <VolumeX aria-hidden='true' className='size-5 shrink-0' /> : <Volume2 aria-hidden='true' className='size-5 shrink-0' />}
