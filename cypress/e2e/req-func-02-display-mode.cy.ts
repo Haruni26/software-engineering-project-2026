@@ -6,7 +6,7 @@ const savedTheme = () => cy.window().its('localStorage').invoke('getItem', 'them
 describe('REQ-FUNC-02: display mode', () => {
 	beforeEach(() => {
 		// The header buttons are hidden below 1280 px wide, so use a desktop-sized window
-		cy.viewport(1920, 1080);
+		cy.viewport(1920, 1080); // 1400 px is too narrow: the header pushes the theme button off screen
 		cy.visit(BASE_URL);
 	});
 
