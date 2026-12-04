@@ -1,5 +1,5 @@
 /// <reference types="cypress" />
-const BASE_URL = 'http://localhost:5199';
+const BASE_URL = 'http://localhost:5173';
 const toggle = () => cy.get('[data-cy="theme-toggle"]');
 const savedTheme = () => cy.window().its('localStorage').invoke('getItem', 'theme');
 
