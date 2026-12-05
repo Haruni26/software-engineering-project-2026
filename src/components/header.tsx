@@ -183,7 +183,7 @@ const Header = () => {
 										role='listbox'
 										aria-label={t('availableLanguages')}
 										lang={textLanguage('availableLanguages')}
-										className='absolute right-0 z-50 mt-2 min-w-40 overflow-hidden rounded-xl border border-forest-800/15 bg-cream-50 p-1 shadow-xl'
+										className='absolute right-0 z-50 max-2xl:bottom-full max-2xl:mb-2 2xl:mt-2 min-w-40 overflow-hidden rounded-xl border border-forest-800/15 bg-cream-50 p-1 shadow-xl'
 										initial={{ opacity: 0, y: -8, scale: 0.96 }}
 										animate={{ opacity: 1, y: 0, scale: 1 }}
 										exit={{ opacity: 0, y: -8, scale: 0.96 }}
