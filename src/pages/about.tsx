@@ -59,8 +59,8 @@ const team: TeamRole[] = [
 
 const shell = "w-full max-w-340 mx-auto px-4 sm:px-6 lg:px-8";
 const sectionHeading =
-  "text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl";
-const bodyCopy = "max-w-xl text-base leading-relaxed sm:text-lg";
+  "text-4xl font-normal leading-[1.2] tracking-tight sm:text-5xl lg:text-6xl";
+const bodyCopy = "max-w-xl text-base leading-[1.2] sm:text-lg";
 const focusOnDark =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50";
 
@@ -85,7 +85,7 @@ const AboutPage = () => {
             className={cn(
               "max-w-xl pl-4",
               "border-l-4 border-forest-700",
-              "text-base leading-relaxed text-forest-800",
+              "text-base leading-[1.2] text-forest-800",
               "dark:border-sage-300 dark:text-muted-green-400",
             )}
           >
@@ -121,7 +121,7 @@ const AboutPage = () => {
                 )}
               >
                 <h3 className="nunito">{tr(item.title)}</h3>
-                <p className="mt-2 text-base leading-relaxed">{tr(item.text)}</p>
+                <p className="mt-2 text-base leading-[1.2]">{tr(item.text)}</p>
               </li>
             ))}
           </ul>
@@ -145,11 +145,11 @@ const AboutPage = () => {
               >
                 <h3 className="nunito">{tr(member.role)}</h3>
                 {member.name && (
-                  <p className="mt-1 text-base font-bold text-forest-800 dark:text-muted-green-400">
+                  <p className="mt-1 text-base font-normal text-forest-800 dark:text-muted-green-400">
                     {member.name}
                   </p>
                 )}
-                <p className="mt-2 text-base leading-relaxed">{tr(member.about)}</p>
+                <p className="mt-2 text-base leading-[1.2]">{tr(member.about)}</p>
               </li>
             ))}
           </ul>
