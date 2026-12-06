@@ -7,10 +7,25 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Local environment and deployment settings
 *.local
+.env
+.env.*
+!.env.example
+!.env.*.example
+.vercel/
+
+# Cypress and coverage output
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+coverage/
 
 # Editor directories and files
 .vscode/*
@@ -23,6 +38,7 @@ dist-ssr
 *.sln
 *.sw?
 
-.vscode
-dev/
-context/
+# Local project directories
+/dev/
+/context/
+/group26K/
