@@ -1,5 +1,9 @@
+import { LANGUAGES, NAV_LINKS } from '@/constants';
 import type { TranslationsType } from '@/contexts/audio-context';
 import { type CSSProperties } from 'react';
+
+type NavLinkType = typeof NAV_LINKS;
+type LanguageType = typeof LANGUAGES;
 
 type CardType = {
 	title: string;
@@ -7,11 +11,6 @@ type CardType = {
 	to: string;
 	image: string;
 	audioTranslations?: TranslationsType;
-};
-
-type NavLinkType = {
-	to: string;
-	label: string;
 };
 
 type ThemeType = 'light' | 'dark' | 'system';
@@ -32,4 +31,4 @@ type ButtonSizeType = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'icon';
 
 type ButtonRadiusType = 'md' | 'lg' | 'full';
 
-export type { ButtonRadiusType, ButtonSizeType, ButtonVariantType, CardType, NavLinkType, ThemeContextValueType, ThemeType, TreeStyleType };
+export type { ButtonRadiusType, ButtonSizeType, ButtonVariantType, CardType, LanguageType, NavLinkType, ThemeContextValueType, ThemeType, TreeStyleType };

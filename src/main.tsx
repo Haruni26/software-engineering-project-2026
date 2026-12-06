@@ -1,4 +1,5 @@
 import '@/assets/css/index.css';
+import { AccessibilitySettings } from '@/components/accessibility-settings';
 import { Footer, Header, ScrollToTop } from '@/components';
 import { AudioProvider, TextSizeProvider, ThemeProvider, TranslationProvider } from '@/contexts';
 import { AboutPage, AnimalQuizPage, AnimalsPage, ContactPage, ExplorePage, KidsPage, LandingPage, LegalPage, NatureMatchingPage, TalkingTreesPage, TreesPage, VisitPage } from '@/pages';
@@ -35,6 +36,7 @@ createRoot(root!).render(
 							</Routes>
 
 							<Footer />
+							<AccessibilitySettings />
 							<ScrollToTop />
 						</Router>
 					</TranslationProvider>

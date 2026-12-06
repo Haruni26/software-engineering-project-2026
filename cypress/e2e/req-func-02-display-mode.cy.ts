@@ -5,9 +5,9 @@ const savedTheme = () => cy.window().its('localStorage').invoke('getItem', 'them
 
 describe('REQ-FUNC-02: display mode', () => {
 	beforeEach(() => {
-		// The header buttons are hidden below 1280 px wide, so use a desktop-sized window
-		cy.viewport(1920, 1080); // 1400 px is too narrow: the header pushes the theme button off screen
+		cy.viewport(1440, 900);
 		cy.visit(BASE_URL);
+		cy.get('[data-cy="accessibility-settings"]').click();
 	});
 
 	it('starts in system mode when nothing has been saved', () => {
@@ -31,6 +31,8 @@ describe('REQ-FUNC-02: display mode', () => {
 		toggle().click();
 		toggle().click();
 		cy.get('html').should('have.class', 'dark');
+
+		cy.get('[data-cy="close-accessibility-settings"]').click();
 
 		['/explore', '/animals', '/trees', '/about'].forEach((path) => {
 			cy.get(`header a[href="${path}"]`).click();

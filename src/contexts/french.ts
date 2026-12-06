@@ -1,6 +1,14 @@
 // English source copy is the lookup key so new languages can be added without changing components.
 export const french: Record<string, string> = {
   'Woodland Conservation Area': 'Aire de conservation Woodland',
+  'Accessibility settings': 'Paramètres d’accessibilité',
+  'Close accessibility settings': 'Fermer les paramètres d’accessibilité',
+  'Text size': 'Taille du texte',
+  'Decrease text size': 'Réduire la taille du texte',
+  'Reset text size': 'Rétablir la taille du texte',
+  'Increase text size': 'Augmenter la taille du texte',
+  'Display mode': 'Mode d’affichage',
+  'Audio': 'Son',
   'About': 'À propos',
   'Animals': 'Animaux',
   'Trees': 'Arbres',
