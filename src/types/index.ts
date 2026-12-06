@@ -1,5 +1,6 @@
 import { LANGUAGES, NAV_LINKS } from '@/constants';
 import type { TranslationsType } from '@/contexts/audio-context';
+import type { LucideIcon } from 'lucide-react';
 import { type CSSProperties } from 'react';
 
 type NavLinkType = typeof NAV_LINKS;
@@ -10,6 +11,8 @@ type CardType = {
 	desc: string;
 	to: string;
 	image: string;
+	icon: LucideIcon;
+	action?: string;
 	audioTranslations?: TranslationsType;
 };
 

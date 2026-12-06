@@ -124,10 +124,6 @@ const shell = "w-full max-w-340 mx-auto px-4 sm:px-6 lg:px-8";
 const sectionHeading =
   "text-4xl font-normal leading-[1.2] tracking-tight sm:text-5xl lg:text-6xl";
 const bodyCopy = "max-w-xl text-base leading-[1.2] sm:text-lg";
-const focusOnPage =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800 dark:focus-visible:outline-cream-300";
-const focusOnDark =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50";
 
 const TreesPage = () => {
 	const { tr } = useTranslation();
@@ -150,10 +146,7 @@ const TreesPage = () => {
                 <li key={group.id}>
                   <a
                     href={`#${group.id}`}
-                    className={cn(
-                      "btn btn-primary w-full min-h-11 sm:w-auto",
-                      focusOnPage,
-                    )}
+                    className="btn btn-primary w-full min-h-11 sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800 dark:focus-visible:outline-cream-300"
                   >
                     {tr(group.title)}
                   </a>
@@ -257,10 +250,7 @@ const TreesPage = () => {
 
           <Link
             to="/animals"
-            className={cn(
-              "btn btn-secondary w-full min-h-13 md:w-auto md:self-start",
-              focusOnDark,
-            )}
+            className="btn btn-secondary w-full min-h-13 md:w-auto md:self-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50"
           >
             {tr("Meet the animals")}</Link>
         </div>

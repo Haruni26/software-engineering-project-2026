@@ -51,6 +51,12 @@ body {
 	word-break: normal;
 }
 
+b,
+strong,
+th {
+	font-weight: inherit;
+}
+
 a,
 input,
 button,
@@ -113,8 +119,12 @@ button {
     rounded-xl;
 }
 
-.nav-link.active {
-	@apply text-white dark:text-forest-800;
+.nav-link[aria-current='page'] {
+	@apply text-forest-700 dark:text-cream-300;
+}
+
+.nav-link:focus-visible {
+	@apply text-forest-700 dark:text-cream-300 outline-none;
 }
 
 .btn {

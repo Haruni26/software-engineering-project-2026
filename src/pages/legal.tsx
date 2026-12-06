@@ -26,8 +26,8 @@ const LegalPage = ({ kind }: { kind: 'privacy' | 'accessibility' }) => {
 		<PageHero title={tr(privacy ? 'Privacy notice' : 'Accessibility statement')} description={tr(privacy ? 'How the current website handles your information.' : 'How we aim to make the site easier to use for everyone.')} backgroundImage={BackgroundImage} />
 		<div className='w-full max-w-340 mx-auto px-4 pb-20 sm:px-6 lg:px-8'>
 			<div className='max-w-3xl'><p className='text-lg leading-relaxed mb-10'>{tr(privacy ? 'This notice explains the information involved when you browse the site, change your preferences, or contact us.' : 'We want visitors to be able to explore the woodland online. This statement describes the accessibility features available on the site and how to report a problem.')}</p>
-				{sections.map(({ title, paragraphs }) => <section key={title} className='py-7 border-t border-forest-800/20 dark:border-cream-300/20'><h2 className='text-2xl sm:text-3xl font-black'>{tr(title)}</h2>{paragraphs.map((paragraph) => <p key={paragraph} className='mt-4 text-base sm:text-lg leading-relaxed'>{tr(paragraph)}</p>)}</section>)}
-				<Link to='/contact' className='inline-flex min-h-11 items-center mt-6 font-bold text-forest-700 dark:text-sage-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2'>{tr('Contact us')}</Link>
+				{sections.map(({ title, paragraphs }) => <section key={title} className='py-7 border-t border-forest-800/20 dark:border-cream-300/20'><h2 className='text-2xl sm:text-3xl font-normal'>{tr(title)}</h2>{paragraphs.map((paragraph) => <p key={paragraph} className='mt-4 text-base sm:text-lg leading-relaxed'>{tr(paragraph)}</p>)}</section>)}
+				<Link to='/contact' className='inline-flex min-h-11 items-center mt-6 font-normal text-forest-700 dark:text-sage-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2'>{tr('Contact us')}</Link>
 			</div>
 		</div>
 	</main>;

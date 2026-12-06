@@ -1,30 +1,28 @@
+import { Card, PageHero } from '@/components';
 import { useTranslation } from '@/contexts';
-import { PageHero } from '@/components';
 import { cn } from '@/lib';
+import { PawPrint } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-type Animal = {
+type AnimalType = {
 	name: string;
 	about: string;
 	lookFor: string;
 	bestTime: string;
 };
 
-type Habitat = {
+type HabitatType = {
 	id: string;
 	title: string;
 	intro: string;
-	// Full class string (not built from parts) so Tailwind can detect it
-	accent: string;
-	animals: Animal[];
+	animals: AnimalType[];
 };
 
-const habitats: Habitat[] = [
+const habitats: HabitatType[] = [
 	{
 		id: 'in-the-trees',
 		title: 'In the trees',
 		intro: 'Look up and listen. Trunks, branches, and hollow trees give birds and squirrels food, shelter, and a place to nest.',
-		accent: 'border-sage-500',
 		animals: [
 			{
 				name: 'Barred owl',
@@ -50,7 +48,6 @@ const habitats: Habitat[] = [
 		id: 'on-the-forest-floor',
 		title: 'On the forest floor',
 		intro: 'Trails, fallen logs, and berry patches are busy places, mostly at the edges of the day.',
-		accent: 'border-forest-700 dark:border-sage-300',
 		animals: [
 			{
 				name: 'White-tailed deer',
@@ -76,7 +73,6 @@ const habitats: Habitat[] = [
 		id: 'at-the-waters-edge',
 		title: 'At the water’s edge',
 		intro: 'Streams, ponds, and wet ground attract animals that need clean water to feed and breed.',
-		accent: 'border-mist-300',
 		animals: [
 			{
 				name: 'River otter',
@@ -122,25 +118,25 @@ const visitorTips = [
 const shell = 'w-full max-w-340 mx-auto px-4 sm:px-6 lg:px-8';
 const sectionHeading = 'text-4xl font-normal leading-[1.2] tracking-tight sm:text-5xl lg:text-6xl';
 const bodyCopy = 'max-w-xl text-base leading-[1.2] sm:text-lg';
-const focusOnPage = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800 dark:focus-visible:outline-cream-300';
-const focusOnDark = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50';
 
 export const AnimalsPage = () => {
 	const { tr } = useTranslation();
+
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
-			<PageHero title={tr("Animals of the woodland")} description={tr("From the treetops to the stream bank, the woodland is full of animals going about their day. Learn who they are and how to share the space.")} backgroundImage='https://images.unsplash.com/photo-1591605229866-b2afc2d02cb9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D' />
+			<PageHero title={tr('Animals of the woodland')} description={tr('From the treetops to the stream bank, the woodland is full of animals going about their day. Learn who they are and how to share the space.')} backgroundImage='https://images.unsplash.com/photo-1591605229866-b2afc2d02cb9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D' />
 
 			<section aria-labelledby='animals-intro' className={shell}>
 				<div className='flex flex-col gap-6'>
 					<h2 id='animals-intro' className={sectionHeading}>
-						{tr("Who lives in the woodland")}</h2>
-					<p className={bodyCopy}>{tr("The forest around St. Margaret’s Bay has layers, and each one has its own residents. Pick a layer to see who lives there, what to look for, and when you’re most likely to spot them.")}</p>
-					<nav aria-label={tr("Jump to a habitat")}>
+						{tr('Who lives in the woodland')}
+					</h2>
+					<p className={bodyCopy}>{tr('The forest around St. Margaret’s Bay has layers, and each one has its own residents. Pick a layer to see who lives there, what to look for, and when you’re most likely to spot them.')}</p>
+					<nav aria-label={tr('Jump to a habitat')}>
 						<ul className='flex flex-col gap-3 sm:flex-row sm:flex-wrap'>
 							{habitats.map((habitat) => (
 								<li key={habitat.id}>
-									<a href={`#${habitat.id}`} className={cn('btn btn-primary w-full min-h-11 sm:w-auto', focusOnPage)}>
+									<a href={`#${habitat.id}`} className='btn btn-primary w-full min-h-11 sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800 dark:focus-visible:outline-cream-300'>
 										{tr(habitat.title)}
 									</a>
 								</li>
@@ -152,29 +148,29 @@ export const AnimalsPage = () => {
 
 			{habitats.map((habitat) => (
 				<section key={habitat.id} id={habitat.id} aria-labelledby={`${habitat.id}-heading`} className={cn(shell, 'scroll-mt-28')}>
-					<div className={cn('grid grid-cols-1 gap-8 p-6', 'rounded-4xl bg-sage-100 text-forest-950', 'sm:p-8 lg:grid-cols-5 lg:gap-10 lg:p-10', 'dark:bg-forest-600 dark:text-cream-50')}>
-						<div className='flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-2 lg:self-start'>
+					<div className={cn('grid gap-8 rounded-4xl bg-sage-100 p-6 text-forest-950 sm:p-8 lg:gap-10 lg:p-10 dark:bg-forest-600 dark:text-cream-50')}>
+						<div className='flex flex-col gap-4'>
 							<h2 id={`${habitat.id}-heading`} className={sectionHeading}>
 								{tr(habitat.title)}
 							</h2>
 							<p className={bodyCopy}>{tr(habitat.intro)}</p>
 						</div>
 
-						<ul className='flex flex-col gap-4 lg:col-span-3'>
+						<ul className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
 							{habitat.animals.map((animal) => (
-								<li key={animal.name} className={cn('p-5', 'rounded-xl border-l-4 bg-cream-100/85', 'sm:p-6', 'dark:bg-forest-800/90', habitat.accent)}>
-									<h3 className='nunito'>{tr(animal.name)}</h3>
-									<p className='mt-2 text-base leading-[1.2]'>{tr(animal.about)}</p>
-									<dl className={cn('flex flex-col gap-3 mt-4 pt-4', 'border-t border-forest-800/15', 'text-base leading-[1.2] text-forest-800', 'sm:flex-row sm:gap-8', 'dark:border-cream-300/20 dark:text-muted-green-400')}>
-										<div className='sm:flex-1'>
-											<dt className='font-normal'>{tr("Look for")}</dt>
-											<dd>{tr(animal.lookFor)}</dd>
-										</div>
-										<div className='sm:flex-1'>
-											<dt className='font-normal'>{tr("Best time")}</dt>
-											<dd>{tr(animal.bestTime)}</dd>
-										</div>
-									</dl>
+								<li key={animal.name} className='min-w-0'>
+									<Card title={animal.name} desc={animal.about} icon={PawPrint}>
+										<dl className='mt-4 grid gap-3 border-t border-forest-800/15 pt-4 text-sm dark:border-cream-300/20'>
+											<div>
+												<dt className='text-forest-700 dark:text-sage-300'>{tr('Look for')}</dt>
+												<dd>{tr(animal.lookFor)}</dd>
+											</div>
+											<div>
+												<dt className='text-forest-700 dark:text-sage-300'>{tr('Best time')}</dt>
+												<dd>{tr(animal.bestTime)}</dd>
+											</div>
+										</dl>
+									</Card>
 								</li>
 							))}
 						</ul>
@@ -186,8 +182,9 @@ export const AnimalsPage = () => {
 				<div className={cn('flex flex-col gap-8 p-6', 'rounded-4xl border border-transparent bg-forest-800 text-cream-50', 'sm:p-8 lg:p-10', 'dark:border-cream-300/20 dark:bg-forest-950')}>
 					<div className='flex flex-col gap-4'>
 						<h2 id='respect-heading' className={sectionHeading}>
-							{tr("Meeting wildlife respectfully")}</h2>
-						<p className={bodyCopy}>{tr("Most animals hear you long before you see them. A few simple habits keep them safe and keep your visit calm.")}</p>
+							{tr('Meeting wildlife respectfully')}
+						</h2>
+						<p className={bodyCopy}>{tr('Most animals hear you long before you see them. A few simple habits keep them safe and keep your visit calm.')}</p>
 					</div>
 
 					<ul className='grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2'>
@@ -199,8 +196,9 @@ export const AnimalsPage = () => {
 						))}
 					</ul>
 
-					<Link to='/trees' className={cn('btn btn-secondary w-full min-h-13 md:w-auto md:self-start', focusOnDark)}>
-						{tr("Meet the trees")}</Link>
+					<Link to='/trees' className='btn btn-secondary w-full min-h-13 md:w-auto md:self-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50'>
+						{tr('Meet the trees')}
+					</Link>
 				</div>
 			</section>
 		</main>

@@ -62,10 +62,7 @@ const AudioButton: FC<AudioButtonProps> = ({ text, translations, sources, classN
 			<circle cx='20' cy='20' r={RING_RADIUS} strokeWidth='2' opacity={isActive ? 0.35 : 1} />
 
 			{isActive && (
-				<>
-					<path d='M20 36v3.75' strokeWidth='1' opacity='0.6' />
-					<motion.circle cx='20' cy='20' r={RING_RADIUS} strokeWidth='2' transform='rotate(-90 20 20)' strokeDasharray={RING_CIRCUMFERENCE} style={{ strokeDashoffset: dashOffset }} />
-				</>
+				<motion.circle cx='20' cy='20' r={RING_RADIUS} strokeWidth='2' transform='rotate(-90 20 20)' strokeDasharray={RING_CIRCUMFERENCE} style={{ strokeDashoffset: dashOffset }} />
 			)}
 		</svg>
 	);

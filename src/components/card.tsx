@@ -1,28 +1,45 @@
-import type { CardType } from '@/types';
 import { useTranslation } from '@/contexts';
-import { type FC } from 'react';
+import type { CardType } from '@/types';
+import { ArrowRight } from 'lucide-react';
+import type { PropsWithChildren } from 'react';
 import { Link } from 'react-router-dom';
 import { AudioButton } from './audio-button';
 
-const Card: FC<CardType> = ({ title, desc, to, image, audioTranslations }) => {
-	const { tr } = useTranslation();
-	return (
-		<article className='group overflow-hidden rounded-[23px] bg-sage-100 dark:bg-forest-600 bg-linear-to-b text-forest-950 dark:text-cream-50'>
-			<div className='select-none flex items-center justify-center overflow-hidden' aria-hidden='true'>
-				<img className='select-none h-40 sm:h-48 shrink-0 object-center object-cover transition-all duration-500 ease-out will-change-transform group-hover:scale-95 group-hover:-translate-y-1' src={image} alt={title} />
-			</div>
+type CardProps = PropsWithChildren<Omit<CardType, 'to' | 'image'> & Partial<Pick<CardType, 'to' | 'image'>>>;
 
-			<div className='min-h-36 p-4 sm:p-5 rounded-t-[23px] bg-cream-100/85 dark:bg-forest-800/90'>
-				<div className='flex items-center justify-between gap-2'>
-					<h2 className='font-normal text-2xl tracking-tight nunito'>{title}</h2>
-					<AudioButton className='size-9' text={`${title}. ${desc}`} translations={audioTranslations} />
+const Card = ({ title, desc, to, image, icon: Icon, action = 'Discover more', audioTranslations, children }: CardProps) => {
+	const { language, tr } = useTranslation();
+
+	const heading = tr(title);
+	const description = tr(desc);
+	const actionLabel = tr(action);
+
+	const narration = language === 'fr' ? { fr: `${heading}. ${description}`, ...audioTranslations } : audioTranslations;
+
+	return (
+		<article className='flex h-full flex-col overflow-hidden rounded-4xl bg-sage-100 text-forest-950 dark:bg-forest-600 dark:text-cream-50 border border-forest-800/10 dark:border-white/10'>
+			{image && (
+				<div className='h-52 flex items-center justify-center overflow-hidden'>
+					<img src={image} alt='' className='h-full w-full object-contain' />
+				</div>
+			)}
+
+			<div className='p-4 flex flex-1 flex-col bg-cream-100/85 dark:bg-forest-800/90'>
+				<div className='flex items-center justify-between gap-3'>
+					<Icon className='size-7 text-forest-700 dark:text-sage-300' aria-hidden='true' />
+					<h3 className='text-2xl font-normal'>{heading}</h3>
+					<AudioButton className='size-9 ml-auto' text={`${title}. ${desc}`} translations={narration} />
 				</div>
 
-				<p className='max-w-47.5 mt-1 mb-2 text-sm sm:text-base leading-[1.2]'>{desc}</p>
+				<p className='mt-2 text-sm leading-relaxed'>{description}</p>
 
-				<Link to={to} aria-label={`${tr('Discover more')}: ${title}`} className='select-none font-normal text-sm text-forest-700 dark:text-sage-300 decoration-2 underline underline-offset-2 hover:opacity-80'>
-					{tr('Discover more')}
-				</Link>
+				{children}
+
+				{to && (
+					<Link to={to} aria-label={action === 'Discover more' ? `${actionLabel}: ${heading}` : undefined} className='mt-auto inline-flex min-h-11 items-center gap-2 font-normal text-sm text-forest-700 dark:text-sage-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2'>
+						{actionLabel} <ArrowRight className='size-4' aria-hidden='true' />
+					</Link>
+				)}
 			</div>
 		</article>
 	);

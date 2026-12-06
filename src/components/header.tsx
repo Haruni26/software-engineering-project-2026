@@ -2,7 +2,7 @@ import TreeIcon from '@/assets/img/tree-icon.png';
 import { LANGUAGES, NAV_LINKS } from '@/constants';
 import { useAudio, useTranslation } from '@/contexts';
 import { cn } from '@/lib';
-import { ChevronDown, Globe2 } from 'lucide-react';
+import { Check, ChevronDown, Globe2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
@@ -116,27 +116,14 @@ const Header = () => {
 
 				<div id='site-navigation' className={cn('w-full xl:w-auto py-2 xl:py-0 flex flex-col xl:flex-row xl:items-center gap-0.5 xl:gap-1 max-xl:overflow-hidden max-xl:transition-[max-height,opacity,visibility] duration-300 ease-in-out', isNavOpen ? 'max-xl:flex-1 max-xl:min-h-0 max-xl:overflow-y-auto' : 'max-xl:max-h-0 max-xl:invisible max-xl:opacity-0')}>
 					<div className='flex w-full flex-1 flex-col justify-start gap-0.5 xl:w-auto xl:flex-none xl:flex-row xl:items-center xl:justify-end xl:gap-1'>
-						{NAV_LINKS.map((navLink) => {
-							return (
-								<NavLink key={navLink.to} to={navLink.to} lang={textLanguage(navLink.label)} onClick={() => setIsNavOpen(false)} className={({ isActive }) => cn('nav-link relative', isActive && 'active')}>
-									{({ isActive }) => (
-										<>
-											{isActive && (
-												<>
-													<motion.span aria-hidden='true' layoutId='active-nav-link' className='pointer-events-none absolute inset-0 hidden rounded-xl bg-forest-700 xl:block dark:bg-cream-300' transition={{ type: 'spring', stiffness: 500, damping: 35 }} />
-													<span aria-hidden='true' className='pointer-events-none absolute inset-0 rounded-xl bg-forest-700 xl:hidden dark:bg-cream-300' />
-												</>
-											)}
-
-											<span className='relative z-10'>{t(navLink.label)}</span>
-										</>
-									)}
-								</NavLink>
-							);
-						})}
+						{NAV_LINKS.map((navLink) => (
+							<NavLink key={navLink.to} to={navLink.to} lang={textLanguage(navLink.label)} onClick={() => setIsNavOpen(false)} className='nav-link'>
+								{t(navLink.label)}
+							</NavLink>
+						))}
 					</div>
 
-					<div className='my-2 xl:my-0 xl:mx-1 2xl:ml-2 2xl:mr-4'>
+					<div className='my-2 xl:my-0 ml-2 mr-4'>
 						<div className='select-none h-px xl:h-4 w-full xl:border-s border-forest-800 dark:border-cream-300'></div>
 					</div>
 
@@ -174,14 +161,18 @@ const Header = () => {
 										{LANGUAGES.map((option) => (
 											<button key={option.code} lang={option.code} type='button' onClick={() => selectLanguage(option)} className='w-full px-3 py-2 flex items-center justify-between rounded-xl text-left text-sm font-normal text-forest-800 hover:bg-cream-200' role='option' aria-selected={language === option.code}>
 												{option.label}
-												{language === option.code && <span aria-hidden='true'>✓</span>}
+
+												{language === option.code && (
+													<span aria-hidden='true'>
+														<Check className='size-4' />
+													</span>
+												)}
 											</button>
 										))}
 									</motion.div>
 								)}
 							</AnimatePresence>
 						</div>
-
 					</div>
 				</div>
 			</nav>

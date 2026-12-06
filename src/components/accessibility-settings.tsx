@@ -70,11 +70,13 @@ const AccessibilitySettings = () => {
 						<span id='accessibility-text-size'>{tr('Text size')}</span>
 						<div className='flex flex-wrap gap-2'>
 							<button type='button' onClick={decrease} disabled={!canDecrease} aria-label={tr('Decrease text size')} className='btn btn-primary btn-icon min-h-10'>
-								A−
+								A-
 							</button>
+
 							<button type='button' onClick={reset} aria-label={tr('Reset text size')} className='btn btn-primary btn-icon min-h-10'>
 								A
 							</button>
+
 							<button type='button' onClick={increase} disabled={!canIncrease} aria-label={tr('Increase text size')} className='btn btn-primary btn-icon min-h-10'>
 								A+
 							</button>
@@ -93,6 +95,7 @@ const AccessibilitySettings = () => {
 
 					<div className='flex flex-wrap items-center justify-between gap-3'>
 						<span>{tr('Audio')}</span>
+
 						<button type='button' onClick={toggleMute} aria-label={t(audioAction)} title={t(audioAction)} lang={textLanguage(audioAction)} className='btn btn-primary btn-icon min-h-10'>
 							{isMuted ? <VolumeX aria-hidden='true' className='size-5' /> : <Volume2 aria-hidden='true' className='size-5' />}
 						</button>
