@@ -5,9 +5,9 @@ import type { PropsWithChildren } from 'react';
 import { Link } from 'react-router-dom';
 import { AudioButton } from './audio-button';
 
-type CardProps = PropsWithChildren<Omit<CardType, 'to' | 'image'> & Partial<Pick<CardType, 'to' | 'image'>>>;
+type CardProps = PropsWithChildren<Omit<CardType, 'to' | 'image'> & Partial<Pick<CardType, 'to' | 'image'>> & { imageAlt?: string; imageFit?: 'contain' | 'cover' }>;
 
-const Card = ({ title, desc, to, image, icon: Icon, action = 'Discover more', audioTranslations, children }: CardProps) => {
+const Card = ({ title, desc, to, image, imageAlt, imageFit = 'contain', icon: Icon, action = 'Discover more', audioTranslations, children }: CardProps) => {
 	const { language, tr } = useTranslation();
 
 	const heading = tr(title);
@@ -20,7 +20,7 @@ const Card = ({ title, desc, to, image, icon: Icon, action = 'Discover more', au
 		<article className='flex h-full flex-col overflow-hidden rounded-4xl bg-sage-100 text-forest-950 dark:bg-forest-600 dark:text-cream-50 border border-forest-800/10 dark:border-white/10'>
 			{image && (
 				<div className='h-52 flex items-center justify-center overflow-hidden'>
-					<img src={image} alt='' className='h-full w-full object-contain' />
+					<img src={image} alt={imageAlt ? tr(imageAlt) : ''} loading='lazy' decoding='async' className={imageFit === 'cover' ? 'h-full w-full object-cover' : 'h-full w-full object-contain'} />
 				</div>
 			)}
 

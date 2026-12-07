@@ -1,7 +1,7 @@
-import { LANGUAGES, NAV_LINKS } from '@/constants';
+import type { LANGUAGES, NAV_LINKS } from '@/constants';
 import type { TranslationsType } from '@/contexts/audio-context';
 import type { LucideIcon } from 'lucide-react';
-import { type CSSProperties } from 'react';
+import { type CSSProperties, type ReactNode } from 'react';
 
 type NavLinkType = typeof NAV_LINKS;
 type LanguageType = typeof LANGUAGES;
@@ -34,4 +34,80 @@ type ButtonSizeType = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'icon';
 
 type ButtonRadiusType = 'md' | 'lg' | 'full';
 
-export type { ButtonRadiusType, ButtonSizeType, ButtonVariantType, CardType, LanguageType, NavLinkType, ThemeContextValueType, ThemeType, TreeStyleType };
+type AnimalType = {
+	name: string;
+	image: string;
+	about: string;
+	lookFor: string;
+	bestTime: string;
+};
+
+type HabitatType = {
+	id: string;
+	title: string;
+	intro: string;
+	animals: AnimalType[];
+};
+
+type TreeType = {
+	name: string;
+	image: string;
+	about: string;
+	leaves: string;
+	bark: string;
+};
+
+type TreeGroupType = {
+	id: string;
+	title: string;
+	intro: string;
+	// "Needles" for evergreens, "Leaves" for the rest
+	leafLabel: string;
+	trees: TreeType[];
+};
+
+type CareItemType = {
+	icon: LucideIcon;
+	title: string;
+	text: string;
+};
+
+type TeamRoleType = {
+	icon: LucideIcon;
+	role: string;
+	name?: string;
+	about: string;
+};
+
+type LegalSectionType = { title: string; paragraphs: string[] };
+
+type ActivityLayoutProps = {
+	title: string;
+	description: string;
+	children: ReactNode;
+};
+
+type LegalPageProps = {
+	kind: 'privacy' | 'accessibility';
+};
+
+export type {
+	ActivityLayoutProps,
+	AnimalType,
+	ButtonRadiusType,
+	ButtonSizeType,
+	ButtonVariantType,
+	CardType,
+	CareItemType,
+	HabitatType,
+	LanguageType,
+	LegalPageProps,
+	LegalSectionType,
+	NavLinkType,
+	TeamRoleType,
+	ThemeContextValueType,
+	ThemeType,
+	TreeGroupType,
+	TreeStyleType,
+	TreeType,
+};

@@ -1,34 +1,64 @@
-import TrailsImage from '@/assets/img/trails.png';
 import BackgroundImage from '@/assets/img/background.png';
-import { Button, PageHero } from '@/components';
+import WoodlandMap from '@/assets/img/maps/woodland-map.png';
+import { Button, Card, PageHero, SectionHeader } from '@/components';
+import { PAGE_SHELL, SECTION_CARD_GRID, SECTION_CTA, SECTION_PANEL, VISIT_ESSENTIALS } from '@/constants';
 import { useTranslation } from '@/contexts';
-import { ArrowRight, Backpack, HeartHandshake, MapPin, ShieldCheck } from 'lucide-react';
-
-const essentials = [
-	{ title: 'Before you go', text: 'Check current access information before travelling. Bring water, dress for the weather, and choose footwear suited to uneven ground.', icon: Backpack },
-	{ title: 'On the trail', text: 'Stay on marked paths, take your litter home, and leave plants, bark, and fallen logs where you find them.', icon: MapPin },
-	{ title: 'Share the space', text: 'Watch wildlife from a distance, keep dogs on a leash, and give other visitors room to enjoy the quiet.', icon: HeartHandshake },
-];
+import { ArrowRight, Download, Maximize2 } from 'lucide-react';
 
 const VisitPage = () => {
 	const { tr } = useTranslation();
+
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
 			<PageHero title={tr('Plan your visit')} description={tr('A little preparation helps you enjoy the woodland and care for the living things around you.')} backgroundImage={BackgroundImage} />
-			<section className='w-full max-w-340 mx-auto px-4 sm:px-6 lg:px-8' aria-labelledby='visit-intro'>
-				<div className='grid gap-8 lg:grid-cols-2 lg:items-center'>
-					<div><p className='text-sm uppercase tracking-widest font-normal text-forest-700 dark:text-sage-300'>{tr('St. Margaret’s Bay, Nova Scotia')}</p><h2 id='visit-intro' className='mt-2 text-4xl sm:text-5xl font-normal'>{tr('Make room for nature.')}</h2><p className='mt-5 max-w-xl text-lg leading-relaxed'>{tr('Woodland Conservation Area is near St. Margaret’s Bay. Explore its forest and wildlife at your own pace, with care for the habitat around you.')}</p></div>
-					<div className='rounded-4xl bg-sage-100 dark:bg-forest-600 min-h-72 flex items-center justify-center overflow-hidden'><img src={TrailsImage} alt={tr('Illustration of woodland trails')} className='max-h-88 object-contain' /></div>
+
+			<section className={PAGE_SHELL} aria-labelledby='visit-map-heading'>
+				<div className={`${SECTION_PANEL} lg:grid-cols-2 lg:items-center`}>
+					<div>
+						<SectionHeader id='visit-map-heading' eyebrow='St. Margaret’s Bay, Nova Scotia' title='Woodland map' subtitle='Use this illustrated map to get oriented. It shows the route from the church toward the birch grove, wetland and lakeside dock.' />
+
+						<p className='mt-4 text-sm'>{tr('Check current access and trail conditions before you go.')}</p>
+
+						<div className='mt-6 flex flex-wrap gap-3'>
+							<a href={WoodlandMap} target='_blank' rel='noopener' className='btn btn-primary min-h-11 rounded-xl px-4 text-sm'>
+								<Maximize2 className='size-4 shrink-0' aria-hidden='true' />
+								{tr('Open full-size map (new tab)')}
+							</a>
+
+							<a href={WoodlandMap} download='woodland-map.png' className='btn min-h-11 rounded-xl border border-forest-700 px-4 text-sm text-forest-800 hover:bg-cream-100 dark:border-cream-300 dark:text-cream-50 dark:hover:bg-forest-800'>
+								<Download className='size-4 shrink-0' aria-hidden='true' />
+								{tr('Download map')}
+							</a>
+						</div>
+					</div>
+
+					<figure className='min-w-0 overflow-hidden rounded-3xl border border-forest-800/10 bg-cream-50 dark:border-cream-300/20 dark:bg-forest-800'>
+						<img src={WoodlandMap} alt={tr('Illustrated map with a yellow loop through the woodland, starting near the church and passing a well, birch grove, wetland and dock.')} width={1254} height={1254} decoding='async' className='aspect-square w-full bg-white object-contain' />
+					</figure>
 				</div>
 			</section>
-			<section className='w-full max-w-340 mx-auto px-4 sm:px-6 lg:px-8' aria-labelledby='visit-tips'>
-				<h2 id='visit-tips' className='text-3xl sm:text-4xl font-normal mb-6'>{tr('A thoughtful visit starts here')}</h2>
-				<div className='grid gap-5 md:grid-cols-3'>{essentials.map(({ title, text, icon: Icon }) => <article key={title} className='rounded-3xl bg-cream-100 dark:bg-forest-800 border border-forest-800/10 dark:border-white/10 p-6'><Icon aria-hidden='true' className='size-8 text-forest-700 dark:text-sage-300' /><h3 className='mt-5 text-xl font-normal'>{tr(title)}</h3><p className='mt-3 leading-relaxed'>{tr(text)}</p></article>)}</div>
+
+			<section className={PAGE_SHELL} aria-labelledby='visit-tips'>
+				<div className={SECTION_PANEL}>
+					<SectionHeader eyebrow='Trail etiquette' id='visit-tips' title='A thoughtful visit starts here' />
+
+					<ul className={SECTION_CARD_GRID}>
+						{VISIT_ESSENTIALS.map(({ title, text, icon }) => (
+							<li key={title} className='min-w-0'>
+								<Card title={title} desc={text} icon={icon} />
+							</li>
+						))}
+					</ul>
+				</div>
 			</section>
-			<section className='w-full max-w-340 mx-auto px-4 pb-20 sm:px-6 lg:px-8'>
-				<div className='rounded-4xl bg-forest-800 dark:bg-forest-950 text-cream-50 p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6'>
-					<div><ShieldCheck aria-hidden='true' className='size-8 text-sage-300' /><h2 className='mt-4 text-3xl font-normal'>{tr('Need current visitor details?')}</h2><p className='mt-3 max-w-xl leading-relaxed'>{tr('Trail conditions, opening times, parking, and accessibility may change. Contact the team to confirm details before making the trip.')}</p></div>
-					<Button to='/contact' variant='secondary' size='lg'>{tr('Contact us')} <ArrowRight aria-hidden='true' className='size-5' /></Button>
+
+			<section className={`${PAGE_SHELL} pb-20`} aria-labelledby='visit-contact'>
+				<div className={SECTION_CTA}>
+					<SectionHeader id='visit-contact' eyebrow='Before you head out' title='Need current visitor details?' subtitle='Trail conditions, opening times, parking, and accessibility may change. Contact the team to confirm details before making the trip.' inverse />
+
+					<Button to='/contact' variant='secondary' size='lg' className='self-start md:self-auto'>
+						{tr('Contact us')} <ArrowRight aria-hidden='true' className='size-5' />
+					</Button>
 				</div>
 			</section>
 		</main>

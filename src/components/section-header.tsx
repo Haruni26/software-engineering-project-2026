@@ -1,24 +1,31 @@
 import { useTranslation } from '@/contexts';
-import type { FC } from 'react';
+import { cn } from '@/lib';
 
 interface SectionHeaderProps {
-	eyebrow: string;
+	id?: string;
+	eyebrow?: string;
 	title: string;
-	subtitle: string;
+	subtitle?: string;
+	className?: string;
+	inverse?: boolean;
 }
 
-const SectionHeader: FC<SectionHeaderProps> = ({ eyebrow, title, subtitle }) => {
+const SectionHeader = ({ id, eyebrow, title, subtitle, className, inverse }: SectionHeaderProps) => {
 	const { tr } = useTranslation();
 
 	return (
-		<div className='max-w-2xl mb-8'>
-			<p className='font-normal text-xs uppercase tracking-normal text-forest-700 dark:text-sage-300'>{tr(eyebrow)}</p>
+		<div className={cn('max-w-2xl', className)}>
+			{eyebrow && (
+				<p className={cn('mb-2 text-xs font-normal uppercase tracking-normal', inverse ? 'text-sage-300' : 'text-forest-700 dark:text-sage-300')}>
+					{tr(eyebrow)}
+				</p>
+			)}
 
-			<h2 id='explore-paths' className='mt-2 font-normal text-3xl sm:text-4xl tracking-tight'>
+			<h2 id={id} className='text-3xl font-normal tracking-tight sm:text-4xl'>
 				{tr(title)}
 			</h2>
 
-			<p className='mt-2 text-base leading-relaxed'>{tr(subtitle)}</p>
+			{subtitle && <p className='mt-2 text-base leading-relaxed'>{tr(subtitle)}</p>}
 		</div>
 	);
 };

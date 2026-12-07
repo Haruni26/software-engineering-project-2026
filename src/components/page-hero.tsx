@@ -1,3 +1,4 @@
+import { PAGE_SHELL } from '@/constants';
 import { useEffect, useId, useRef, type FC } from 'react';
 
 type PageHeroProps = {
@@ -82,7 +83,7 @@ const PageHero: FC<PageHeroProps> = ({ title, description, backgroundImage }) =>
 				</>
 			)}
 
-			<div className='relative w-full max-w-340 mx-auto px-4 py-10 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center'>
+			<div className={`${PAGE_SHELL} relative py-10 flex flex-col items-center justify-center text-center`}>
 				<h1 id={titleId} className='max-w-3xl font-normal text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.2]'>
 					{title}
 				</h1>

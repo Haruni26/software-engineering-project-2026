@@ -1,29 +1,9 @@
+import { FOOTER_LINKS } from '@/constants';
 import TreesImage from '@/assets/img/trees.png';
 import type { TreeStyleType } from '@/types';
 import { useTranslation } from '@/contexts';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-const footerLinks = {
-	Explore: [
-		{ label: 'Explore the Forest', href: '/explore' },
-		{ label: 'Meet the Animals', href: '/animals' },
-		{ label: 'Discover the Trees', href: '/trees' },
-		{ label: 'Trails & Maps', href: '/visit' },
-	],
-	Discover: [
-		{ label: 'Kids Zone', href: '/kids' },
-		{ label: 'Talking Trees', href: '/kids/talking-trees' },
-		{ label: 'Nature Matching', href: '/kids/nature-matching' },
-		{ label: 'Animal Quiz', href: '/kids/animal-quiz' },
-	],
-	Information: [
-		{ label: 'About the Area', href: '/about' },
-		{ label: 'Plan Your Visit', href: '/visit' },
-		{ label: 'Conservation', href: '/conservation' },
-		{ label: 'Accessibility', href: '/legal/accessibility' },
-	],
-};
 
 const Footer = () => {
 	const { tr } = useTranslation();
@@ -51,7 +31,7 @@ const Footer = () => {
 						</div>
 					</div>
 
-					{Object.entries(footerLinks).map(([title, links]) => (
+					{Object.entries(FOOTER_LINKS).map(([title, links]) => (
 						<nav key={title} aria-label={tr(title)}>
 							<p className='mb-5 font-normal text-sm text-muted-green-200 tracking-wide'>{tr(title)}</p>
 
