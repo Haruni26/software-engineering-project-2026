@@ -26,3 +26,9 @@ dist-ssr
 .vscode
 dev/
 context/
+
+# Local environment
+.env
+.env.local
+.env.*.local
+!.env.example

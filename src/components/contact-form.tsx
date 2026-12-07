@@ -13,7 +13,9 @@ const fields = [
 
 const fieldClasses = 'w-full px-3 py-2 rounded-lg border border-forest-800/25 bg-cream-50 text-base text-forest-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700 aria-invalid:border-red-700 dark:border-cream-300/25 dark:bg-forest-800 dark:text-cream-50 dark:focus-visible:outline-cream-300 dark:aria-invalid:border-red-300';
 
-const ContactForm = ({ email }: { email: string | undefined }) => {
+// onOpenDraft lets a test capture the mailto URL instead of navigating.
+// Left undefined in the app, where the browser opens the draft as before.
+const ContactForm = ({ email, onOpenDraft }: { email: string | undefined; onOpenDraft?: (href: string) => void }) => {
 	const { tr } = useTranslation();
 	const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string[]>>>({});
 
@@ -37,7 +39,9 @@ const ContactForm = ({ email }: { email: string | undefined }) => {
 		setErrors({});
 		const { name, email: replyEmail, subject, message } = result.data;
 		const body = `${message}\r\n\r\n${tr('From:')} ${name}\r\n${tr('Reply email:')} ${replyEmail}`;
-		window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject.replace(/[\r\n]/g, ' '))}&body=${encodeURIComponent(body)}`;
+		const href = `mailto:${email}?subject=${encodeURIComponent(subject.replace(/[\r\n]/g, ' '))}&body=${encodeURIComponent(body)}`;
+		if (onOpenDraft) onOpenDraft(href);
+		else window.location.href = href;
 	};
 
 	return (
