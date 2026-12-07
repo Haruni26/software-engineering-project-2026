@@ -2,7 +2,7 @@ import '@/assets/css/index.css';
 import { Footer, Header, ScrollToTop } from '@/components';
 import { AccessibilitySettings } from '@/components/accessibility-settings';
 import { AudioProvider, TextSizeProvider, ThemeProvider, TranslationProvider } from '@/contexts';
-import { AboutPage, AnimalQuizPage, AnimalsPage, ContactPage, ExplorePage, KidsPage, LandingPage, LegalPage, NatureMatchingPage, TalkingTreesPage, TreesPage, VisitPage } from '@/pages';
+import { AboutPage, AnimalQuizPage, AnimalsPage, ConservationPage, ContactPage, ExplorePage, KidsPage, LandingPage, LegalPage, NatureMatchingPage, TalkingTreesPage, TreesPage, VisitPage } from '@/pages';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
@@ -15,7 +15,7 @@ createRoot(root!).render(
 			<TextSizeProvider>
 				<AudioProvider>
 					<TranslationProvider>
-						<Router>
+						<Router basename={import.meta.env.BASE_URL}>
 							<Header />
 
 							<Routes>
@@ -31,7 +31,7 @@ createRoot(root!).render(
 								<Route path='/kids/animal-quiz' element={<AnimalQuizPage />} />
 
 								<Route path='/about' element={<AboutPage />} />
-								<Route path='/conservation' element={<LandingPage />} />
+								<Route path='/conservation' element={<ConservationPage />} />
 								<Route path='/contact' element={<ContactPage />} />
 
 								<Route path='/legal/privacy' element={<LegalPage kind='privacy' />} />

@@ -18,9 +18,9 @@ const Footer = () => {
 							{tr('Woodland Conservation Area')}
 						</Link>
 
-						<p className='mt-2 text-sm text-muted-green-500 leading-[1.2]'>{tr('A special place for people, wildlife, and future generations.')}</p>
+						<p className='mt-2 text-base text-muted-green-500 leading-[1.2]'>{tr('A special place for people, wildlife, and future generations.')}</p>
 
-						<div className='mt-6 flex items-start gap-2 text-sm text-sage-200'>
+						<div className='mt-6 flex items-start gap-2 text-base text-sage-200'>
 							<MapPin className='select-none size-5 mt-0.5 shrink-0 text-sage-300' />
 
 							<span>
@@ -33,12 +33,12 @@ const Footer = () => {
 
 					{Object.entries(FOOTER_LINKS).map(([title, links]) => (
 						<nav key={title} aria-label={tr(title)}>
-							<p className='mb-5 font-normal text-sm text-muted-green-200 tracking-wide'>{tr(title)}</p>
+							<p className='mb-5 font-normal text-base text-muted-green-200 tracking-wide'>{tr(title)}</p>
 
 							<ul className='space-y-3.5'>
 								{links.map((link, idx: number) => (
 									<li key={idx}>
-										<Link to={link?.href} className='group inline-flex items-center gap-1 text-sm text-muted-green-400 hover:text-white'>
+										<Link to={link?.href} className='group inline-flex items-center gap-1 text-base text-muted-green-400 hover:text-white'>
 											{tr(link.label)}
 											<ArrowUpRight className='size-3.5 transition-all opacity-0 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100' />
 										</Link>
@@ -50,9 +50,9 @@ const Footer = () => {
 				</div>
 
 				<div className='mt-10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-5 border-t border-white/15 text-center sm:text-left'>
-					<p className='text-xs text-muted-green-300'>&copy; {currentYear} {tr('Woodland Conservation Area')}. {tr('All rights reserved.')}</p>
+					<p className='text-base text-muted-green-300'>&copy; {currentYear} {tr('Woodland Conservation Area')}. {tr('All rights reserved.')}</p>
 
-					<div className='flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-green-300'>
+					<div className='flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-base text-muted-green-300'>
 						<Link to='/legal/privacy' className='hover:text-white'>
 							{tr('Privacy')}
 						</Link>

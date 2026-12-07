@@ -137,11 +137,12 @@ button {
 
 .btn-primary {
 	@apply text-white! hover:text-white focus:text-white active:text-white
-    bg-forest-700 hover:bg-forest-600 focus:bg-forest-700 active:bg-forest-700;
+    bg-neutral-800 hover:bg-neutral-700 focus:bg-neutral-800 active:bg-neutral-800
+    dark:text-neutral-950! dark:bg-cream-300 dark:hover:bg-cream-200 dark:focus:bg-cream-300 dark:active:bg-cream-300;
 }
 
 .btn-secondary {
-	@apply text-sage-700! hover:text-sage-700 focus:text-sage-700 active:text-sage-700
+	@apply text-neutral-950! hover:text-neutral-950 focus:text-neutral-950 active:text-neutral-950
     bg-cream-50/90 hover:bg-white focus:bg-cream-50/90 active:bg-cream-50/90
     backdrop-blur-md;
 }

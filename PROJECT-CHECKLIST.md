@@ -10,7 +10,7 @@ CSCI 3428 · Vibe Coders · Review of `context/` and `src/contexts/`. Boxes repr
 - [ ] Record Talking Trees, ecosystem, children's access, Yellow Birch and wetlands as stakeholder priorities. Confirm delivery phase, especially for Talking Trees, which the October 5 notes prioritize but the SRS MVP list does not explicitly include.
 - [ ] Keep Woodland and Eskasoni language-app requirements distinct. Woodland requires English, French and the local St. Margaret’s Bay Mi’kmaq dialect. Eskasoni calls for Mi’kmaw first, smaller English translations and no French. Confirm any proposed reuse with the stakeholders.
 - [ ] Reconcile hour tracking. The project SRS uses 35 hours per member as the MVP planning envelope. Verify the official course/service-learning hour requirement separately.
-- [ ] Reconcile SRS design and the current theme. Verify actual colors, typography and contrast instead of treating existing theme tokens as approved.
+- [x] Reviewed both theme palettes against the SRS. Primary controls now use charcoal in light mode and cream in dark mode. Invalid contact fields use inline text and a stronger neutral border.
 - [ ] Track each requirement with owner, source, priority, approval, implementation link, test or review evidence and status. Record missing assets, approvals, failures and exclusions explicitly.
 - [ ] Preserve both timing conditions when they differ. SRS 007 uses desktop Chrome on stable 25 Mbps for 2-second language switching. STPP REQ-FUNC-01 uses a 1-second switch check. SRS 008 measures primary content within 3 seconds under agreed conditions. STPP REQ-PERF-04 measures destination heading within 2 seconds on local Vite.
 - [ ] Verify the final submission instructions in Brightspace. The folder records December 9 for the project and test artifacts, but does not contain a separate complete final submission brief.
@@ -60,7 +60,8 @@ CSCI 3428 · Vibe Coders · Review of `context/` and `src/contexts/`. Boxes repr
 
 - [ ] Use Calibri for body text, normal weight, single spacing, at least 18 px body text and medium/bright high-contrast text. Prevent discretionary word breaks that split a word across two lines.
 - [ ] Dark mode uses pale yellow text. Light mode uses black or comparably high-contrast text. Avoid neon and red/green interface controls. Keep colors for buttons, tabs and equivalent controls consistent.
-- [ ] Audit body text contrast at 4.5:1 or higher in both modes. Apply the SDP's WCAG 2.1 AA standard to keyboard operation, focus, semantics, alt text and controls.
+- [x] Checked representative color pairs from the theme and hero styles. Body text is 13.77:1 in light mode and 12.85:1 in dark mode. The shared hero overlay gives cream text at least 5.62:1 against the image.
+- [ ] Verify rendered contrast and typography across interactive states and devices. Apply the SDP's WCAG 2.1 AA standard to keyboard operation, focus, semantics, alt text and controls.
 - [ ] Verify desktop, tablet and mobile layouts, keyboard-only navigation, readable audio controls and screen-reader behavior. Treat broader manual accessibility/device checks as SDP commitments even though the STPP's automated suite excludes full audits.
 - [ ] Verify accessible control labels describe the next theme. STPP REQ-FUNC-02 cycles system → light → dark → system within 1 second and preserves the setting across route changes and reload.
 - [ ] Check system preference changes and stored/default values. Track the text-size control as medium priority and expanded assistive-tech testing as low priority in the SRS task table.
@@ -73,9 +74,9 @@ CSCI 3428 · Vibe Coders · Review of `context/` and `src/contexts/`. Boxes repr
 - [ ] Select a text section or image and its language; validate accepted audio type and size before storage; explain rejection; keep the prior recording as backup; publish and verify the changed recording publicly.
 - [ ] Confirm the 15-minute inactivity timeout commitment. The SRS use case includes it, while the task table marks it medium priority. Track repeated-failure lockout as medium priority and the final security-test summary as low priority.
 - [ ] Keep translations in project files per final architecture. Document the editing and publication steps for the client.
-- [ ] ContactForm has four schema-validated fields, trims input, rejects empty/invalid/over-limit values, enforces a 10-character message minimum and the 120-character subject maximum per STPP examples. Verify limits against the schema and French error copy (100 name, 254 email, 120 subject and 2,000 message), then test each boundary.
-- [ ] Show errors under the affected fields and mark them invalid. STPP REQ-SEC-05 requires focus on the first invalid field within 1 second and blocks the email draft.
-- [ ] Clean line breaks from the subject before building the encoded mailto URL. Verify a valid submission opens the intended draft with the approved public inbox, subject and body. Confirm the workflow with the client.
+- [x] Checked contact schema trimming, invalid email and length boundaries. Form errors stay translatable after the language changes.
+- [x] Implemented the local-only contact demo at contact@woodland.example. Invalid fields show inline errors. Valid input clears the form and announces localized confirmation. The form sends and stores no messages.
+- [ ] Verify first-invalid focus and the confirmation announcement on the presentation device. Record the demo behavior as a departure from the STPP mail-draft scenario.
 - [ ] Verify production build, directly opened routes, deployed static assets and content smoke tests. Record release URL, version, deployment steps, owner access and known limitations.
 
 ## 7. Coursework and management
@@ -150,7 +151,7 @@ CSCI 3428 · Vibe Coders · Review of `context/` and `src/contexts/`. Boxes repr
 - [ ] `translation-context.tsx` shares language with audio. Header dictionaries cover English/French; Mi’kmaq currently supplies Home, Animals, Trees and Kids labels only. Verify approved labels for remaining keys.
 - [ ] Body `tr()` uses French dictionary lookup with English fallback. Verify all copy is covered, including punctuation and repeated English keys, and implement approved Mi’kmaq body coverage to meet the recorded targets.
 - [ ] Document language currently switches to French or English, so Mi’kmaq falls to English at the document level. Global titles/descriptions are language-dependent; verify correct route-specific metadata and server-rendered equivalents.
-- [ ] `french.ts` keys the French catalogue by exact English source copy. Audit every rendered page against changed keys, dynamic copy, accessible names and metadata.
+- [ ] `french.ts` keys the French catalogue by exact English source copy. Rendered all 14 routes in French and fixed the English fallback keys found in source and rendering. Verify language switching, reload, speech and interactive feedback on the presentation device.
 - [ ] `audio-context.tsx` persists language but restores only English/French. Test and resolve Mi’kmaq reload behavior if persistence applies. The provider prefers recordings, can fall back to English/French browser speech, and requires a source for Mi’kmaq.
 - [ ] Verify media capability detection does not disable prerecorded playback when speech synthesis is unavailable. Verify voice locale preference (`en-CA` / `fr-CA`), status transitions, one active source, stale callbacks, content registration cleanup, and progress reset/completion.
 - [ ] Verify playback rate 0.5–2, with changes during active media playback and consistency of controls during speech fallback. Verify mute behavior, storage failure, page changes and player errors.

@@ -1,5 +1,4 @@
 import { EXPLORE_HABITATS, EXPLORE_PATHS, PAGE_SHELL } from '@/constants';
-import BackgroundImage from '@/assets/img/background.png';
 import { Button, Card, PageHero, SectionHeader } from '@/components';
 import { useTranslation } from '@/contexts';
 import { ArrowRight } from 'lucide-react';
@@ -9,7 +8,7 @@ const ExplorePage = () => {
 
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
-			<PageHero title={tr('Explore')} description={tr("Discover woodland trails, curious wildlife, and the natural beauty of St. Margaret's Bay.")} backgroundImage={BackgroundImage} />
+			<PageHero title={tr('Explore')} description={tr("Discover woodland trails, curious wildlife, and the natural beauty of St. Margaret's Bay.")} />
 
 			<section className={PAGE_SHELL} aria-labelledby='explore-paths'>
 				<SectionHeader id='explore-paths' className='mb-8' eyebrow='Choose your path' title='There is more to discover outside' subtitle='Start with the wildlife, get to know the trees, or prepare for a visit to the woodland.' />

@@ -101,7 +101,7 @@ const Header = () => {
 					<button
 						type='button'
 						onClick={() => setIsNavOpen((current) => !current)}
-						className='xl:hidden relative size-10 shrink-0 flex justify-center items-center rounded-xl bg-forest-800 dark:bg-cream-300 hover:bg-forest-700 dark:hover:bg-cream-400 text-white dark:text-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800 dark:focus-visible:outline-cream-300'
+						className='xl:hidden relative size-10 shrink-0 flex justify-center items-center rounded-xl bg-neutral-800 dark:bg-cream-300 hover:bg-neutral-700 dark:hover:bg-cream-400 text-white dark:text-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800 dark:focus-visible:outline-cream-300'
 						aria-expanded={isNavOpen}
 						aria-controls='site-navigation'
 						aria-label={t(navigationAction)}
@@ -178,7 +178,7 @@ const Header = () => {
 			</nav>
 
 			<div role='status' className='fixed inset-x-4 bottom-6 mx-auto w-fit max-w-[calc(100%-2rem)] xl:absolute xl:top-full xl:bottom-auto xl:mt-2'>
-				{error && <p className='rounded-xl bg-cream-50 px-4 py-2 text-sm font-normal text-forest-800 shadow-md'>{tr(error)}</p>}
+				{error && <p className='rounded-xl bg-cream-50 px-4 py-2 text-base font-normal text-forest-800 shadow-md'>{tr(error)}</p>}
 			</div>
 		</motion.header>
 	);

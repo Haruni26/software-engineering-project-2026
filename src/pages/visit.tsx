@@ -1,4 +1,3 @@
-import BackgroundImage from '@/assets/img/background.png';
 import WoodlandMap from '@/assets/img/maps/woodland-map.png';
 import { Button, Card, PageHero, SectionHeader } from '@/components';
 import { PAGE_SHELL, SECTION_CARD_GRID, SECTION_CTA, SECTION_PANEL, VISIT_ESSENTIALS } from '@/constants';
@@ -10,22 +9,22 @@ const VisitPage = () => {
 
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
-			<PageHero title={tr('Plan your visit')} description={tr('A little preparation helps you enjoy the woodland and care for the living things around you.')} backgroundImage={BackgroundImage} />
+			<PageHero title={tr('Plan your visit')} description={tr('A little preparation helps you enjoy the woodland and care for the living things around you.')} />
 
 			<section className={PAGE_SHELL} aria-labelledby='visit-map-heading'>
 				<div className={`${SECTION_PANEL} lg:grid-cols-2 lg:items-center`}>
 					<div>
 						<SectionHeader id='visit-map-heading' eyebrow='St. Margaret’s Bay, Nova Scotia' title='Woodland map' subtitle='Use this illustrated map to get oriented. It shows the route from the church toward the birch grove, wetland and lakeside dock.' />
 
-						<p className='mt-4 text-sm'>{tr('Check current access and trail conditions before you go.')}</p>
+						<p className='mt-4 text-base'>{tr('Check current access and trail conditions before you go.')}</p>
 
 						<div className='mt-6 flex flex-wrap gap-3'>
-							<a href={WoodlandMap} target='_blank' rel='noopener' className='btn btn-primary min-h-11 rounded-xl px-4 text-sm'>
+							<a href={WoodlandMap} target='_blank' rel='noopener' className='btn btn-primary min-h-11 rounded-xl px-4 text-base'>
 								<Maximize2 className='size-4 shrink-0' aria-hidden='true' />
 								{tr('Open full-size map (new tab)')}
 							</a>
 
-							<a href={WoodlandMap} download='woodland-map.png' className='btn min-h-11 rounded-xl border border-forest-700 px-4 text-sm text-forest-800 hover:bg-cream-100 dark:border-cream-300 dark:text-cream-50 dark:hover:bg-forest-800'>
+							<a href={WoodlandMap} download='woodland-map.png' className='btn min-h-11 rounded-xl border border-forest-700 px-4 text-base text-forest-800 hover:bg-cream-100 dark:border-cream-300 dark:text-cream-50 dark:hover:bg-forest-800'>
 								<Download className='size-4 shrink-0' aria-hidden='true' />
 								{tr('Download map')}
 							</a>

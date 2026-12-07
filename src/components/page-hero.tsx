@@ -1,3 +1,4 @@
+import ExploreHeroImage from '@/assets/img/background.png';
 import { PAGE_SHELL } from '@/constants';
 import { useEffect, useId, useRef, type FC } from 'react';
 
@@ -7,7 +8,7 @@ type PageHeroProps = {
 	backgroundImage?: string;
 };
 
-const PageHero: FC<PageHeroProps> = ({ title, description, backgroundImage }) => {
+const PageHero: FC<PageHeroProps> = ({ title, description, backgroundImage = ExploreHeroImage }) => {
 	const titleId = useId();
 	const heroRef = useRef<HTMLElement>(null);
 	const backgroundRef = useRef<HTMLImageElement>(null);
@@ -79,7 +80,7 @@ const PageHero: FC<PageHeroProps> = ({ title, description, backgroundImage }) =>
 			{backgroundImage && (
 				<>
 					<img ref={backgroundRef} className='absolute inset-0 -z-30 select-none size-full origin-center object-cover object-center will-change-transform' src={backgroundImage} alt={title} />
-					<div className='absolute inset-0 -z-20 select-none bg-black/40' aria-hidden='true' />
+					<div className='absolute inset-0 -z-20 select-none bg-black/60' aria-hidden='true' />
 				</>
 			)}
 

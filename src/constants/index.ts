@@ -400,6 +400,12 @@ const EXPLORE_HABITATS = [
 	},
 ];
 
+const CONSERVATION_HABITATS = [
+	{ title: 'Yellow birch forest', desc: 'Yellow birch can take root on old stumps and logs. Leaving fallen wood in place helps new trees grow and gives small animals shelter.', icon: Trees, to: '/trees', action: 'Explore trees' },
+	{ title: 'Streams and wetlands', desc: 'Wetlands slow and store water. Along the water’s edge, frogs, wood turtles, and river otters find food and shelter.', icon: Droplets, to: '/animals', action: 'Explore animals' },
+	{ title: 'Space for wildlife', desc: 'Connected habitats let animals move between places to feed, rest, and raise their young. Watch from a distance so wildlife has room to move.', icon: PawPrint, to: '/explore', action: 'Explore the Forest' },
+];
+
 const VISIT_ESSENTIALS = [
 	{ title: 'Before you go', text: 'Check current access information before travelling. Bring water, dress for the weather, and choose footwear suited to uneven ground.', icon: Backpack },
 	{ title: 'On the trail', text: 'Stay on marked paths, take your litter home, and leave plants, bark, and fallen logs where you find them.', icon: MapPin },
@@ -407,7 +413,7 @@ const VISIT_ESSENTIALS = [
 ];
 
 const PRIVACY_SECTIONS: LegalSectionType[] = [
-	{ title: 'Information you choose to share', paragraphs: ['The contact form opens a draft in your email application. Its contents are not submitted to the website. If you send the email, your email provider and the recipient handle the message according to their own practices.'] },
+	{ title: 'Information you choose to share', paragraphs: ['The demo contact form validates your message in the browser. It does not send or store your message.'] },
 	{ title: 'Preferences on your device', paragraphs: ['Your browser stores your selected language and theme in local storage. You can clear these preferences through your browser settings. The audio controls use your browser’s speech features when available.'] },
 	{ title: 'Website delivery and images', paragraphs: ['The service that hosts the website may process technical information, such as your IP address and request details, to deliver pages and protect the service. Some images load from Unsplash, so your browser may connect to that provider when displaying them.'] },
 	{ title: 'Questions about privacy', paragraphs: ['If you have a question about how the site handles information, use the Contact page. This notice describes the features currently implemented on the website and will be updated if those features change.'] },
@@ -477,6 +483,7 @@ export {
 	ANIMAL_HABITATS,
 	ANIMAL_QUIZ_QUESTIONS,
 	CARE_ITEMS,
+	CONSERVATION_HABITATS,
 	EXPLORE_HABITATS,
 	EXPLORE_PATHS,
 	FEATURE_CARDS,

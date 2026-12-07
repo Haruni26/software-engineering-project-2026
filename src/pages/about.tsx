@@ -1,4 +1,3 @@
-import BackgroundImage from '@/assets/img/background.png';
 import { Button, Card, PageHero, SectionHeader } from '@/components';
 import { CARE_ITEMS, PAGE_SHELL, SECTION_CARD_GRID, SECTION_CTA, SECTION_PANEL, TEAM_ROLES } from '@/constants';
 import { cn } from '@/lib';
@@ -10,7 +9,7 @@ const AboutPage = () => {
 
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
-			<PageHero title={tr('About')} description={tr('Learn about the woodland, the people who look after it, and why St. Margaret’s Bay is worth protecting.')} backgroundImage={BackgroundImage} />
+			<PageHero title={tr('About')} description={tr('Learn about the woodland, the people who look after it, and why St. Margaret’s Bay is worth protecting.')} />
 
 			<section className={PAGE_SHELL} aria-labelledby='about-intro'>
 				<div className={`${SECTION_PANEL} lg:grid-cols-2 lg:items-start`}>
@@ -44,7 +43,7 @@ const AboutPage = () => {
 						{TEAM_ROLES.map(({ role, name, about, icon }) => (
 							<li key={role} className='min-w-0'>
 								<Card title={role} desc={about} icon={icon}>
-									{name && <p className='mt-3 text-sm'>{name}</p>}
+									{name && <p className='mt-3 text-base'>{name}</p>}
 								</Card>
 							</li>
 						))}

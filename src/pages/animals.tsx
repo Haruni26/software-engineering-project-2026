@@ -9,7 +9,7 @@ const AnimalsPage = () => {
 
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
-			<PageHero title={tr('Animals of the woodland')} description={tr('From the treetops to the stream bank, the woodland is full of animals going about their day. Learn who they are and how to share the space.')} backgroundImage='https://images.unsplash.com/photo-1591605229866-b2afc2d02cb9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D' />
+			<PageHero title={tr('Animals of the woodland')} description={tr('From the treetops to the stream bank, the woodland is full of animals going about their day. Learn who they are and how to share the space.')} />
 
 			{ANIMAL_HABITATS.map((habitat) => (
 				<section key={habitat.id} id={habitat.id} aria-labelledby={`${habitat.id}-heading`} className={cn(PAGE_SHELL, 'scroll-mt-28')}>
@@ -22,7 +22,7 @@ const AnimalsPage = () => {
 							{habitat.animals.map((animal) => (
 								<li key={animal.name} className='min-w-0'>
 									<Card title={animal.name} desc={animal.about} icon={PawPrint} image={animal.image} imageAlt={animal.name} imageFit='cover'>
-										<dl className='mt-4 grid gap-3 border-t border-forest-800/15 pt-4 text-sm dark:border-cream-300/20'>
+										<dl className='mt-4 grid gap-3 border-t border-forest-800/15 pt-4 text-base dark:border-cream-300/20'>
 											<div>
 												<dt className='text-forest-700 dark:text-sage-300'>{tr('Look for')}</dt>
 												<dd>{tr(animal.lookFor)}</dd>

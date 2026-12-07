@@ -1,4 +1,3 @@
-import KejimkujikForestImage from '@/assets/img/trees/kejimkujik-forest.webp';
 import { Card, PageHero, SectionHeader } from '@/components';
 import { PAGE_SHELL, TREE_GROUPS, TREE_SEASONS } from '@/constants';
 import { useTranslation } from '@/contexts';
@@ -10,7 +9,7 @@ const TreesPage = () => {
 
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
-			<PageHero title={tr('Trees')} description={tr('Get to know the trees of the Acadian forest around St. Margaret’s Bay, and learn how to tell them apart.')} backgroundImage={KejimkujikForestImage} />
+			<PageHero title={tr('Trees')} description={tr('Get to know the trees of the Acadian forest around St. Margaret’s Bay, and learn how to tell them apart.')} />
 
 			{TREE_GROUPS.map((group) => (
 				<section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className={cn(PAGE_SHELL, 'scroll-mt-28')}>
@@ -21,7 +20,7 @@ const TreesPage = () => {
 							{group.trees.map((tree) => (
 								<li key={tree.name} className='min-w-0'>
 									<Card title={tree.name} desc={tree.about} icon={TreePine} image={tree.image} imageAlt={tree.name} imageFit='cover'>
-										<dl className='mt-4 grid gap-3 border-t border-forest-800/15 pt-4 text-sm dark:border-cream-300/20'>
+										<dl className='mt-4 grid gap-3 border-t border-forest-800/15 pt-4 text-base dark:border-cream-300/20'>
 											<div>
 												<dt className='text-forest-700 dark:text-sage-300'>{tr(group.leafLabel)}</dt>
 												<dd>{tr(tree.leaves)}</dd>

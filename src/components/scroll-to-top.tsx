@@ -1,3 +1,4 @@
+import { useTranslation } from '@/contexts';
 import { ArrowUp } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useLayoutEffect, useState } from 'react';
@@ -5,6 +6,7 @@ import { useLocation } from 'react-router-dom';
 
 const ScrollToTop = () => {
 	const { pathname } = useLocation();
+	const { tr } = useTranslation();
 	const [showScrollToTop, setShowScrollToTop] = useState<boolean>(false);
 
 	const scrollToTop = () => {
@@ -42,7 +44,7 @@ const ScrollToTop = () => {
 					type='button'
 					onClick={scrollToTop}
 					className='btn btn-primary fixed right-6 bottom-6 z-40 size-11 p-0! rounded-full border border-white/20 shadow-lg'
-					aria-label='Back to top'
+					aria-label={tr('Back to top')}
 					initial={{
 						opacity: 0,
 						scale: 0.8,

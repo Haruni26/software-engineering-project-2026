@@ -5,9 +5,9 @@ import type { PropsWithChildren } from 'react';
 import { Link } from 'react-router-dom';
 import { AudioButton } from './audio-button';
 
-type CardProps = PropsWithChildren<Omit<CardType, 'to' | 'image'> & Partial<Pick<CardType, 'to' | 'image'>> & { imageAlt?: string; imageFit?: 'contain' | 'cover' }>;
+type CardProps = PropsWithChildren<Omit<CardType, 'to' | 'image'> & Partial<Pick<CardType, 'to' | 'image'>> & { imageAlt?: string; imageFit?: 'contain' | 'cover'; singleLineTitle?: boolean }>;
 
-const Card = ({ title, desc, to, image, imageAlt, imageFit = 'contain', icon: Icon, action = 'Discover more', audioTranslations, children }: CardProps) => {
+const Card = ({ title, desc, to, image, imageAlt, imageFit = 'contain', icon: Icon, action = 'Discover more', audioTranslations, children, singleLineTitle }: CardProps) => {
 	const { language, tr } = useTranslation();
 
 	const heading = tr(title);
@@ -26,17 +26,23 @@ const Card = ({ title, desc, to, image, imageAlt, imageFit = 'contain', icon: Ic
 
 			<div className='p-4 flex flex-1 flex-col bg-cream-100/85 dark:bg-forest-800/90'>
 				<div className='flex items-center justify-between gap-3'>
-					<Icon className='size-7 text-forest-700 dark:text-sage-300' aria-hidden='true' />
-					<h3 className='text-2xl font-normal'>{heading}</h3>
+					<Icon className='size-7 shrink-0 text-forest-700 dark:text-sage-300' aria-hidden='true' />
+					{singleLineTitle ? (
+						<div className='@container min-w-0 flex-1'>
+							<h3 className='truncate text-[clamp(0.875rem,8cqi,1.5rem)] font-normal' title={heading}>{heading}</h3>
+						</div>
+					) : (
+						<h3 className='text-2xl font-normal'>{heading}</h3>
+					)}
 					<AudioButton className='size-9 ml-auto' text={`${title}. ${desc}`} translations={narration} />
 				</div>
 
-				<p className='mt-2 text-sm leading-relaxed'>{description}</p>
+				<p className='mt-2 text-base leading-relaxed'>{description}</p>
 
 				{children}
 
 				{to && (
-					<Link to={to} aria-label={action === 'Discover more' ? `${actionLabel}: ${heading}` : undefined} className='mt-auto inline-flex min-h-11 items-center gap-2 font-normal text-sm text-forest-700 dark:text-sage-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2'>
+					<Link to={to} aria-label={action === 'Discover more' ? `${actionLabel}: ${heading}` : undefined} className='mt-auto inline-flex min-h-11 items-center gap-2 font-normal text-base text-forest-700 dark:text-sage-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2'>
 						{actionLabel} <ArrowRight className='size-4' aria-hidden='true' />
 					</Link>
 				)}

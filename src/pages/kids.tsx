@@ -1,4 +1,3 @@
-import BackgroundImage from '@/assets/img/background.png';
 import KidsImage from '@/assets/img/kids-zone.png';
 import { Button, Card, PageHero, SectionHeader } from '@/components';
 import { ANIMAL_QUIZ_QUESTIONS, KIDS_ACTIVITIES, NATURE_PAIRS, PAGE_SHELL, SECTION_CARD_GRID, SECTION_PANEL, SHUFFLED_HOMES, TREE_STORIES } from '@/constants';
@@ -12,11 +11,11 @@ const GAME_BOARD_CLASSES = 'mx-auto grid max-w-5xl gap-4 rounded-4xl bg-sage-100
 const GAME_BAR_CLASSES = 'flex flex-wrap items-center gap-3 rounded-3xl bg-cream-100 px-4 py-3 dark:bg-forest-800';
 const GAME_PANEL_CLASSES = 'flex min-w-0 flex-col rounded-3xl bg-cream-100 p-3 dark:bg-forest-800 sm:p-4';
 const GAME_TILE_CLASSES =
-	'flex min-w-0 flex-col overflow-hidden rounded-2xl border border-forest-800/15 bg-cream-50 text-sm text-forest-950 hover:border-forest-700 dark:border-cream-300/15 dark:bg-forest-950 dark:text-cream-50 dark:hover:border-sage-300 aria-pressed:border-forest-700 aria-pressed:bg-sage-200 dark:aria-pressed:border-sage-300 dark:aria-pressed:bg-cream-300 dark:aria-pressed:text-forest-950 disabled:opacity-65';
+	'flex min-w-0 flex-col overflow-hidden rounded-2xl border border-forest-800/15 bg-cream-50 text-base text-forest-950 hover:border-forest-700 dark:border-cream-300/15 dark:bg-forest-950 dark:text-cream-50 dark:hover:border-sage-300 aria-pressed:border-forest-700 aria-pressed:bg-cream-300 dark:aria-pressed:border-sage-300 dark:aria-pressed:bg-cream-300 dark:aria-pressed:text-forest-950 disabled:opacity-65';
 
 const GameProgress = ({ label, value, total }: { label: string; value: number; total: number }) => (
 	<div className={`${GAME_BAR_CLASSES} justify-between`}>
-		<p className='text-sm'>{label}</p>
+		<p className='text-base'>{label}</p>
 
 		<div role='progressbar' aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={total} className='flex gap-1.5'>
 			{Array.from({ length: total }, (_, index) => (
@@ -31,7 +30,7 @@ const KidsPage = () => {
 
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
-			<PageHero title={tr('Kids Zone')} description={tr('Play, listen, and discover what makes the woodland special')} backgroundImage={BackgroundImage} />
+			<PageHero title={tr('Kids Zone')} description={tr('Play, listen, and discover what makes the woodland special')} />
 
 			<section className={`${PAGE_SHELL} pb-20`} aria-labelledby='activities-heading'>
 				<div className={SECTION_PANEL}>
@@ -58,7 +57,7 @@ const ActivityLayout = ({ title, description, children }: ActivityLayoutProps) =
 
 	return (
 		<main className='main text-forest-950 dark:text-cream-50'>
-			<PageHero title={tr(title)} description={tr(description)} backgroundImage={BackgroundImage} />
+			<PageHero title={tr(title)} description={tr(description)} />
 			<div className={`${PAGE_SHELL} pb-20`}>{children}</div>
 		</main>
 	);

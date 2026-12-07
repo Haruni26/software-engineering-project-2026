@@ -11,40 +11,48 @@ const fields = [
 	{ name: 'message', label: 'Message', maxLength: 2000 },
 ] as const;
 
-const fieldClasses = 'w-full px-3 py-2 rounded-lg border border-forest-800/25 bg-cream-50 text-base text-forest-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700 aria-invalid:border-red-700 dark:border-cream-300/25 dark:bg-forest-800 dark:text-cream-50 dark:focus-visible:outline-cream-300 dark:aria-invalid:border-red-300';
+const fieldClasses = 'w-full px-3 py-2 rounded-lg border border-forest-800/25 bg-cream-50 text-base text-forest-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700 aria-invalid:border-forest-950 aria-invalid:border-2 dark:border-cream-300/25 dark:bg-forest-800 dark:text-cream-50 dark:focus-visible:outline-cream-300 dark:aria-invalid:border-cream-300';
 
-const ContactForm = ({ email }: { email: string | undefined }) => {
+const ContactForm = () => {
 	const { tr } = useTranslation();
+	const [submitted, setSubmitted] = useState(false);
 	const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string[]>>>({});
 
-	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		if (!email) return;
+	const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+		e.preventDefault();
 
-		const form = event.currentTarget;
+		setSubmitted(false);
+
+		const form = e.currentTarget;
 		const result = contactSchema.safeParse(Object.fromEntries(new FormData(form)));
 
 		if (!result.success) {
 			const { fieldErrors } = z.flattenError(result.error);
-			setErrors(Object.fromEntries(Object.entries(fieldErrors).map(([key, messages]) => [key, messages?.map(tr)])));
+
+			setErrors(fieldErrors);
+
 			const firstInvalidField = fields.find(({ name }) => fieldErrors[name]?.length);
+
 			if (firstInvalidField) {
 				requestAnimationFrame(() => form.querySelector<HTMLElement>(`#contact-${firstInvalidField.name}`)?.focus());
 			}
+
 			return;
 		}
 
 		setErrors({});
-		const { name, email: replyEmail, subject, message } = result.data;
-		const body = `${message}\r\n\r\n${tr('From:')} ${name}\r\n${tr('Reply email:')} ${replyEmail}`;
-		window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject.replace(/[\r\n]/g, ' '))}&body=${encodeURIComponent(body)}`;
+
+		form.reset();
+		setSubmitted(true);
 	};
 
 	return (
-		<form className='mt-6 flex flex-col gap-4' noValidate onSubmit={handleSubmit}>
+		<form className='mt-6 flex flex-col gap-4' noValidate onSubmit={handleSubmit} onChange={() => setSubmitted(false)}>
 			{fields.map((field) => {
 				const id = `contact-${field.name}`;
+
 				const error = errors[field.name]?.[0];
+
 				const inputProps = {
 					id,
 					name: field.name,
@@ -57,17 +65,13 @@ const ContactForm = ({ email }: { email: string | undefined }) => {
 
 				return (
 					<div key={field.name} className='flex flex-col gap-1.5'>
-						<label htmlFor={id} className='text-sm font-normal'>
+						<label htmlFor={id} className='text-base font-normal'>
 							{tr(field.label)}
 						</label>
-						{field.name === 'message' ? (
-							<textarea {...inputProps} rows={5} minLength={10} />
-						) : (
-							<input {...inputProps} type={field.type} autoComplete={field.autoComplete} />
-						)}
+						{field.name === 'message' ? <textarea {...inputProps} rows={5} minLength={10} /> : <input {...inputProps} type={field.type} autoComplete={field.autoComplete} />}
 						{error && (
-							<p id={`${id}-error`} className='text-sm text-red-700 dark:text-red-300'>
-								{error}
+							<p id={`${id}-error`} className='text-base'>
+								{tr(error)}
 							</p>
 						)}
 					</div>
@@ -75,11 +79,11 @@ const ContactForm = ({ email }: { email: string | undefined }) => {
 			})}
 
 			<div className='flex flex-col items-start gap-2'>
-				<Button type='submit' disabled={!email}>{tr('Open email draft')}</Button>
-				<p className='text-sm'>
-					{tr(email ? 'Review and send your message in your email app.' : 'Email drafts are unavailable until a public inbox is configured.')}
-				</p>
+				<Button type='submit' size='lg'>
+					{tr('Send message')}
+				</Button>
 			</div>
+			<p role='status'>{submitted && tr('Thanks for your message. Your demo submission is complete.')}</p>
 		</form>
 	);
 };
