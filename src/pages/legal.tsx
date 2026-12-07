@@ -11,7 +11,7 @@ const LegalPage = ({ kind }: LegalPageProps) => {
 	const sections = privacy ? PRIVACY_SECTIONS : ACCESSIBILITY_SECTIONS;
 
 	return (
-		<main className='main text-forest-950 dark:text-cream-50'>
+		<main className='main text-neutral-950 dark:text-cream-50'>
 			<PageHero title={tr(privacy ? 'Privacy Notice' : 'Accessibility Statement')} description={tr(privacy ? 'How the current website handles your information' : 'How we aim to make the site easier to use for everyone')} />
 
 			<div className={`${PAGE_SHELL} pb-20`}>
@@ -30,7 +30,7 @@ const LegalPage = ({ kind }: LegalPageProps) => {
 						</section>
 					))}
 
-					<Link to='/contact' className='inline-flex min-h-11 items-center mt-6 font-normal text-forest-700 dark:text-sage-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2'>
+					<Link to='/contact' className='inline-flex min-h-11 items-center mt-6 font-normal text-neutral-700 dark:text-cream-300 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2'>
 						{tr('Contact us')}
 					</Link>
 				</div>

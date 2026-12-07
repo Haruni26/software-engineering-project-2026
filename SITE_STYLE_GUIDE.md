@@ -19,24 +19,18 @@ Give this file to an AI model alongside the task and the relevant source files. 
 
 Use the Tailwind color names defined in the CSS `@theme` block. The hex values below are for design reference.
 
-| Role | Token | Value |
-| --- | --- | --- |
-| Light page background and dark header text | `cream-300` | `#f5efd5` |
-| Light card panel | `cream-100` | `#fffbea` |
-| Bright surface and text on dark panels | `cream-50` | `#fffdf0` |
-| Brand surface and dark page background | `forest-800` | `#15362f` |
-| Primary action and light-mode text links | `forest-700` | `#07503d` |
-| Primary action hover in shared CSS | `forest-600` | `#0b6249` |
-| Deep foreground and photo overlays | `forest-950` | `#102621` |
-| Light card backdrop | `sage-100` | `#cae6b3` |
-| Green accents on dark surfaces | `sage-300` | `#b4da91` |
-| Leaf accent | `sage-500` | `#77aa58` |
-| Sky and illustrated backgrounds | `mist-300` | `#a4d9ec` |
+| Role | Token |
+| --- | --- |
+| Light page background and dark-mode text | `cream-300` |
+| Light card panel and inset surfaces | `cream-100`, `cream-200` |
+| Light-mode text and dark photo overlays | `neutral-950` |
+| Dark page and footer surfaces | `neutral-800`, `neutral-900` |
+| Interactive outlines and dark card shells | `neutral-700` |
 
-- Pair cream surfaces with dark forest text and forest surfaces with cream or white text. Set foreground and background together when a panel changes theme. Check contrast on translucent overlays in both themes.
+- Pair cream surfaces with near-black text and charcoal surfaces with pale yellow text. Set foreground and background together when a panel changes theme. Check contrast on translucent overlays in both themes.
 - Use Tailwind’s default sans stack for general UI. The existing `.nunito` utility is for the wordmark and select card headings. It specifies Nunito with a sans-serif fallback and sets size, weight, line height, and letter spacing.
 - Secondary headings use `text-4xl sm:text-5xl lg:text-6xl`, bold weight, tight tracking, and tight leading. Body copy typically uses `text-base sm:text-lg leading-relaxed` and `max-w-xl`. Use small bold uppercase labels sparingly.
-- Prefer warm cream, deep green, rounded surfaces, and existing woodland art. Use direct, welcoming copy suited to families, visitors, and learners.
+- Prefer warm cream, charcoal, rounded surfaces, and existing woodland art. Use direct, welcoming copy suited to families, visitors, and learners.
 
 ## Layout and responsive behavior
 
@@ -72,30 +66,30 @@ The root `.dark` class is the single theme switch. Unprefixed colors are the lig
 
 | Element | Light classes | Dark overrides |
 | --- | --- | --- |
-| Page canvas and recommended default text | `bg-cream-300 text-forest-950` | `dark:bg-forest-800 dark:text-cream-50` |
-| Header shell | `border-forest-800 bg-cream-300` | `dark:border-cream-300 dark:bg-forest-800` |
-| Header wordmark | `text-forest-800` | `dark:text-cream-300` |
+| Page canvas and recommended default text | `bg-cream-300 text-neutral-950` | `dark:bg-neutral-800 dark:text-cream-50` |
+| Header shell | `border-neutral-800 bg-cream-300` | `dark:border-cream-300 dark:bg-neutral-800` |
+| Header wordmark | `text-neutral-800` | `dark:text-cream-300` |
 | Header subtitle | `text-neutral-600` | `dark:text-neutral-200` |
-| Feature-card shell | `bg-sage-100 text-forest-950` | `dark:bg-forest-600 dark:text-cream-50` |
-| Feature-card copy panel | `bg-cream-100/85` | `dark:bg-forest-800/90` |
-| Inline link on a themed content panel | `text-forest-700` | `dark:text-sage-300` |
-| Recommended subdued copy on a themed content panel | `text-forest-800` | `dark:text-muted-green-400` |
-| Recommended subtle divider on a themed content panel | `border-forest-800/15` | `dark:border-cream-300/20` |
-| Secondary-page hero, both modes | `bg-forest-800 text-cream-50` | Use the same palette |
-| Footer, both modes | `bg-forest-900 text-cream-300` | Use the same palette |
+| Feature-card shell | `bg-cream-200 text-neutral-950` | `dark:bg-neutral-700 dark:text-cream-50` |
+| Feature-card copy panel | `bg-cream-100/85` | `dark:bg-neutral-800/90` |
+| Inline link on a themed content panel | `text-neutral-700` | `dark:text-cream-300` |
+| Recommended subdued copy on a themed content panel | `text-neutral-800` | `dark:text-cream-300` |
+| Recommended subtle divider on a themed content panel | `border-neutral-800/15` | `dark:border-cream-300/20` |
+| Secondary-page hero, both modes | `bg-neutral-800 text-cream-50` | Use the same palette |
+| Footer, both modes | `bg-neutral-900 text-cream-300` | Use the same palette |
 
-The canvas text pairing is a recommendation for new content. The current body sets background colors and individual components set text colors. The footer, secondary hero, and cream language popover are examples of surfaces with deliberate fixed palettes. Choose text and interaction colors for the immediate surface, including when a light popover opens inside a dark header.
+The canvas text pairing is a recommendation for new content. The body sets both background and fallback text colors. Components with their own surfaces set matching foreground colors. The footer, secondary hero, and cream language popover are examples of surfaces with deliberate fixed palettes. Choose text and interaction colors for the immediate surface, including when a light popover opens inside a dark header.
 
-For themed surfaces, review background, text, border, icon, hover, focus, and active states together. Pair state overrides as needed, for example `hover:text-forest-900 dark:hover:text-cream-50`. Decorative Lucide icons can inherit `currentColor`. For a custom focus treatment on themed panels, use a contrasting outline such as `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800 dark:focus-visible:outline-cream-300`. On fixed-color surfaces, choose the outline for that surface in both modes.
+For themed surfaces, review background, text, border, icon, hover, focus, and active states together. Pair state overrides as needed, for example `hover:text-neutral-900 dark:hover:text-cream-50`. Decorative Lucide icons can inherit `currentColor`. For a custom focus treatment on themed panels, use a contrasting outline such as `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-800 dark:focus-visible:outline-cream-300`. On fixed-color surfaces, choose the outline for that surface in both modes.
 
 ## Shared CSS class recipes
 
 | Class | Current CSS contract | Usage |
 | --- | --- | --- |
 | `.main` | `min-h-screen mt-22 flex flex-col gap-20` | Put it on the page-level `<main>`. It includes the fixed-header offset and vertical section rhythm. |
-| `.btn` | `select-none cursor-pointer px-6 py-1.5 inline-flex items-center justify-center gap-2 font-bold text-base rounded-xl` | Start with this for a link or native control using the shared CSS button pattern. Add a variant and local sizing. |
-| `.btn-primary` | Forest-700 surface and white text. Hover uses forest-600. Focus and active use forest-700. | Main CTA, typically `btn btn-primary`. This uses the same palette in both themes. |
-| `.btn-secondary` | Cream-50 at 90% opacity, sage-700 text, medium backdrop blur, and white hover background. | Supporting CTA, typically `btn btn-secondary`. This uses the same palette in both themes. |
+| `.btn` | `select-none cursor-pointer px-6 py-1.5 inline-flex items-center justify-center gap-2 font-normal text-base rounded-xl` | Start with this for a link or native control using the shared CSS button pattern. Add a variant and local sizing. |
+| `.btn-primary` | Forest-700 surface and white text. Hover uses neutral-700. Focus and active use neutral-700. | Main CTA, typically `btn btn-primary`. This uses the same palette in both themes. |
+| `.btn-secondary` | Cream-50 at 90% opacity, neutral-700 text, medium backdrop blur, and white hover background. | Supporting CTA, typically `btn btn-secondary`. This uses the same palette in both themes. |
 | `.btn-icon` | `p-1.5! aspect-square!` | Add after the variant for square icon controls. The header uses `btn btn-primary btn-icon min-h-10`. Supply an accessible name. |
 | `.nav-link` | Minimum height `min-h-10`, full width below `xl`, auto width at `xl`, and rounded corners with themed text and interaction colors. | Header links. The active class sets the foreground and the header’s Motion span supplies the highlight. |
 | `.nunito` | Nunito with sans-serif fallback, weight 800, 20px size, 1.1 line height, and -0.5px tracking. | Existing wordmark and selected headings. Inspect the computed style when combining it with typography utilities. |
@@ -109,7 +103,7 @@ Use one button styling path per element. `Button` is a typed component for nativ
 	<section className='w-full max-w-340 mx-auto px-4 sm:px-6 lg:px-8'>
 		<Link
 			to='/explore'
-			className='btn btn-primary w-full min-h-13 md:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800 dark:focus-visible:outline-cream-300'>
+			className='btn btn-primary w-full min-h-13 md:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-800 dark:focus-visible:outline-cream-300'>
 			Explore the woodland
 			<ArrowRight aria-hidden='true' className='size-5 shrink-0' />
 		</Link>
@@ -129,12 +123,12 @@ Use this order on new elements and when substantively editing an existing class 
 | 4 | Dimensions | `w-full max-w-340 min-h-64`, `size-5` |
 | 5 | Margins and padding | `mx-auto mt-3 px-4 py-10` |
 | 6 | Overflow, content fitting, and base interaction | `overflow-hidden object-cover object-center select-none` |
-| 7 | Shape, border, and background | `rounded-xl border border-forest-800/15 bg-cream-100` |
-| 8 | Typography | `text-center text-base font-semibold leading-relaxed tracking-tight text-forest-950` |
+| 7 | Shape, border, and background | `rounded-xl border border-neutral-800/15 bg-cream-100` |
+| 8 | Typography | `text-center text-base font-semibold leading-relaxed tracking-tight text-neutral-950` |
 | 9 | Visual effects and transitions | `shadow-sm backdrop-blur-md transition-colors duration-300 ease-in-out` |
 | 10 | Responsive blocks | `sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8` |
 | 11 | Light or shared interaction and accessibility variants | `hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 active:bg-cream-300 disabled:opacity-50` |
-| 12 | Dark palette and dark interaction variants | `dark:border-cream-300/20 dark:bg-forest-800 dark:text-cream-50 dark:hover:bg-forest-700` |
+| 12 | Dark palette and dark interaction variants | `dark:border-cream-300/20 dark:bg-neutral-800 dark:text-cream-50 dark:hover:bg-neutral-700` |
 | 13 | Motion preferences | `motion-reduce:transition-none` |
 
 Keep related utilities adjacent within each group. Order responsive blocks from the smallest breakpoint to the largest, and repeat the base group order inside each breakpoint. Within theme blocks, put the surface and text before interactive overrides. Prefer `transition-colors`, `transition-opacity`, or `transition-transform` when the effect targets one property family. Use `size-*` when width and height match.
@@ -144,11 +138,11 @@ Keep short class lists in one string. For long lists with clear groups, use `cn(
 ```tsx
 className={cn(
 	'group relative flex flex-col gap-3 w-full p-4 overflow-hidden',
-	'rounded-xl border border-forest-800/15 bg-cream-100',
-	'text-base leading-relaxed text-forest-950 shadow-sm transition-colors',
+	'rounded-xl border border-neutral-800/15 bg-cream-100',
+	'text-base leading-relaxed text-neutral-950 shadow-sm transition-colors',
 	'sm:p-5',
-	'hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800',
-	'dark:border-cream-300/20 dark:bg-forest-800 dark:text-cream-50 dark:hover:bg-forest-700 dark:focus-visible:outline-cream-300',
+	'hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-800',
+	'dark:border-cream-300/20 dark:bg-neutral-800 dark:text-cream-50 dark:hover:bg-neutral-700 dark:focus-visible:outline-cream-300',
 	'motion-reduce:transition-none',
 	className,
 )}

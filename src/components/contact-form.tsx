@@ -11,7 +11,7 @@ const fields = [
 	{ name: 'message', label: 'Message', maxLength: 2000 },
 ] as const;
 
-const fieldClasses = 'w-full px-3 py-2 rounded-lg border border-forest-800/25 bg-cream-50 text-base text-forest-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700 aria-invalid:border-forest-950 aria-invalid:border-2 dark:border-cream-300/25 dark:bg-forest-800 dark:text-cream-50 dark:focus-visible:outline-cream-300 dark:aria-invalid:border-cream-300';
+const fieldClasses = 'w-full px-3 py-2 rounded-lg border border-neutral-800/25 bg-cream-50 text-base text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-700 aria-invalid:border-neutral-950 aria-invalid:border-2 dark:border-cream-300/25 dark:bg-neutral-800 dark:text-cream-50 dark:focus-visible:outline-cream-300 dark:aria-invalid:border-cream-300';
 
 type ContactFormProps = {
 	email?: string;

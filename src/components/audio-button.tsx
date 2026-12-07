@@ -58,7 +58,7 @@ const AudioButton: FC<AudioButtonProps> = ({ text, translations, sources, classN
 
 	const ring = (
 		<svg viewBox='0 0 40 40' className='pointer-events-none absolute inset-0 size-full fill-none stroke-current' aria-hidden='true'>
-			<circle cx='20' cy='20' r={RING_RADIUS} className='fill-cream-50 stroke-none dark:fill-forest-950' />
+			<circle cx='20' cy='20' r={RING_RADIUS} className='fill-cream-50 stroke-none dark:fill-neutral-950' />
 			<circle cx='20' cy='20' r={RING_RADIUS} strokeWidth='2' opacity={isActive ? 0.35 : 1} />
 
 			{isActive && (
@@ -72,7 +72,7 @@ const AudioButton: FC<AudioButtonProps> = ({ text, translations, sources, classN
 			<Button variant='secondary' onClick={togglePlayback} className={className} disabled={isMuted}>
 				{action}
 
-				<span className='relative inline-flex size-7 shrink-0 items-center justify-center rounded-full text-forest-700 dark:text-sage-300'>
+				<span className='relative inline-flex size-7 shrink-0 items-center justify-center rounded-full text-neutral-700 dark:text-cream-300'>
 					{ring}
 					{icon}
 				</span>
@@ -81,7 +81,7 @@ const AudioButton: FC<AudioButtonProps> = ({ text, translations, sources, classN
 	}
 
 	return (
-		<button type='button' onClick={togglePlayback} className={cn('relative size-10 inline-flex items-center justify-center shrink-0 rounded-full text-forest-700 drop-shadow-sm dark:text-sage-300 enabled:motion-safe:hover:scale-105 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2', className)} title={action} aria-label={`${action}: ${description}`} disabled={isMuted}>
+		<button type='button' onClick={togglePlayback} className={cn('relative size-10 inline-flex items-center justify-center shrink-0 rounded-full text-neutral-700 drop-shadow-sm dark:text-cream-300 enabled:motion-safe:hover:scale-105 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2', className)} title={action} aria-label={`${action}: ${description}`} disabled={isMuted}>
 			{ring}
 			{icon}
 		</button>

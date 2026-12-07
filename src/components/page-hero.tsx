@@ -76,7 +76,7 @@ const PageHero: FC<PageHeroProps> = ({ title, description, backgroundImage = Exp
 	}, []);
 
 	return (
-		<section ref={heroRef} className='relative isolate min-h-64 sm:min-h-72 flex items-center justify-center bg-forest-800 overflow-hidden' aria-labelledby={titleId}>
+		<section ref={heroRef} className='relative isolate min-h-64 sm:min-h-72 flex items-center justify-center bg-neutral-800 overflow-hidden' aria-labelledby={titleId}>
 			{backgroundImage && (
 				<>
 					<img ref={backgroundRef} className='absolute inset-0 -z-30 select-none size-full origin-center object-cover object-center will-change-transform' src={backgroundImage} alt={title} />

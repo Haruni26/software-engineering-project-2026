@@ -16,8 +16,8 @@ const ContactPage = () => {
 			<PageHero title={tr('Contact')} description={tr("Find information about Woodland Conservation Area and exploring St. Margaret's Bay.")} />
 
 			<div className={cn(PAGE_SHELL, 'max-w-2xl pb-16')}>
-				<section className='p-6 rounded-4xl border border-forest-800/15 bg-cream-100 text-forest-950 sm:p-8 dark:border-cream-300/20 dark:bg-forest-900 dark:text-cream-50'>
-					<Mail aria-hidden='true' className='size-6 text-forest-700 dark:text-sage-300' />
+				<section className='p-6 rounded-4xl border border-neutral-800/15 bg-cream-100 text-neutral-950 sm:p-8 dark:border-cream-300/20 dark:bg-neutral-900 dark:text-cream-50'>
+					<Mail aria-hidden='true' className='size-6 text-neutral-700 dark:text-cream-300' />
 
 					<SectionHeader eyebrow='Questions and feedback' className='mt-4' title='Get in touch' />
 

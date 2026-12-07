@@ -7,7 +7,7 @@ const ConservationPage = () => {
 	const { tr } = useTranslation();
 
 	return (
-		<main className='main text-forest-950 dark:text-cream-50'>
+		<main className='main text-neutral-950 dark:text-cream-50'>
 			<PageHero
 				title={tr('Conservation')}
 				description={tr('Explore how forests, wetlands, and wildlife depend on one another, and how your visit can help protect them.')}

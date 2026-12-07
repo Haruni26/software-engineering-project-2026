@@ -83,16 +83,16 @@ const Header = () => {
 	}, []);
 
 	return (
-		<motion.header layoutRoot className={cn('fixed top-0 z-50 w-full flex flex-wrap xl:min-h-22 xl:flex-nowrap xl:items-center xl:justify-start shrink-0 border-b-2 bg-cream-300 dark:bg-forest-800', hasScrolled ? 'border-forest-800 dark:border-cream-300' : 'border-transparent', isNavOpen ? 'min-h-dvh overflow-hidden items-start' : 'h-22 items-center')}>
+		<motion.header layoutRoot className={cn('fixed top-0 z-50 w-full flex flex-wrap xl:min-h-22 xl:flex-nowrap xl:items-center xl:justify-start shrink-0 border-b-2 bg-cream-300 dark:bg-neutral-800', hasScrolled ? 'border-neutral-800 dark:border-cream-300' : 'border-transparent', isNavOpen ? 'min-h-dvh overflow-hidden items-start' : 'h-22 items-center')}>
 			<nav aria-label={t('navigation')} lang={textLanguage('navigation')} className={cn('relative h-22 w-full max-w-340 xl:min-h-22 mx-auto px-4 sm:px-6 lg:px-8 xl:px-4 2xl:px-8 flex flex-col xl:flex-row xl:justify-between xl:gap-3', isNavOpen && 'min-h-dvh overflow-hidden')}>
 				<div className='h-22! w-full xl:w-auto flex items-center justify-between min-w-0 gap-x-1 xl:shrink'>
 					<Link to='/' className='select-none flex flex-row items-center justify-start gap-2 min-w-0' lang={textLanguage('siteName')}>
 						<img className='h-auto w-10 sm:w-14 xl:w-11 2xl:w-14 shrink-0' src={TreeIcon} alt='' />
 
 						<div className='flex min-w-0 flex-col items-start justify-center wrap-anywhere'>
-							<span className='font-normal text-xl! xl:text-base! 2xl:text-xl! text-forest-800 dark:text-cream-300 nunito'>{t('siteName')}</span>
+							<span className='font-normal text-xl! xl:text-base! 2xl:text-xl! text-neutral-800 dark:text-cream-300 nunito'>{t('siteName')}</span>
 
-							<p className='-mt-1 font-normal text-sm! text-neutral-600 dark:text-neutral-200 nunito' lang={textLanguage('location')}>
+							<p className='-mt-1 font-normal text-sm! text-neutral-600 dark:text-cream-300 nunito' lang={textLanguage('location')}>
 								{t('location')}
 							</p>
 						</div>
@@ -101,7 +101,7 @@ const Header = () => {
 					<button
 						type='button'
 						onClick={() => setIsNavOpen((current) => !current)}
-						className='xl:hidden relative size-10 shrink-0 flex justify-center items-center rounded-xl bg-neutral-800 dark:bg-cream-300 hover:bg-neutral-700 dark:hover:bg-cream-400 text-white dark:text-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-800 dark:focus-visible:outline-cream-300'
+						className='xl:hidden relative size-10 shrink-0 flex justify-center items-center rounded-xl bg-neutral-800 dark:bg-cream-300 hover:bg-neutral-700 dark:hover:bg-cream-400 text-white dark:text-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-800 dark:focus-visible:outline-cream-300'
 						aria-expanded={isNavOpen}
 						aria-controls='site-navigation'
 						aria-label={t(navigationAction)}
@@ -124,7 +124,7 @@ const Header = () => {
 					</div>
 
 					<div className='my-2 xl:my-0 ml-2 mr-4'>
-						<div className='select-none h-px xl:h-4 w-full xl:border-s border-forest-800 dark:border-cream-300'></div>
+						<div className='select-none h-px xl:h-4 w-full xl:border-s border-neutral-800 dark:border-cream-300'></div>
 					</div>
 
 					<div className='w-full xl:w-auto mb-10 xl:mb-0 xl:mt-0 flex items-center justify-between xl:justify-end gap-2'>
@@ -132,7 +132,7 @@ const Header = () => {
 							<button
 								type='button'
 								onClick={() => setIsLanguageMenuOpen((current) => !current)}
-								className='min-h-10 min-w-36 xl:min-w-28 2xl:min-w-36 px-3 py-1.5 inline-flex items-center justify-between gap-2 rounded-xl border-2 border-forest-800 dark:border-cream-300 font-normal text-sm text-forest-800 hover:text-forest-800 focus:text-forest-800 active:text-forest-800 bg-neutral-warm hover:bg-neutral-warm/90 focus:bg-neutral-warm/90 active:bg-neutral-warm/90'
+								className='min-h-10 min-w-36 xl:min-w-28 2xl:min-w-36 px-3 py-1.5 inline-flex items-center justify-between gap-2 rounded-xl border-2 border-neutral-800 dark:border-cream-300 font-normal text-sm text-neutral-800 hover:text-neutral-800 focus:text-neutral-800 active:text-neutral-800 bg-neutral-warm hover:bg-neutral-warm/90 focus:bg-neutral-warm/90 active:bg-neutral-warm/90'
 								aria-label={t('selectLanguage')}
 								lang={textLanguage('selectLanguage')}
 								aria-haspopup='listbox'
@@ -153,13 +153,13 @@ const Header = () => {
 										role='listbox'
 										aria-label={t('availableLanguages')}
 										lang={textLanguage('availableLanguages')}
-										className='absolute right-0 z-50 max-xl:bottom-full max-xl:mb-2 xl:mt-2 min-w-40 overflow-hidden rounded-xl border border-forest-800/15 bg-cream-50 p-1 shadow-xl'
+										className='absolute right-0 z-50 max-xl:bottom-full max-xl:mb-2 xl:mt-2 min-w-40 overflow-hidden rounded-xl border border-neutral-800/15 bg-cream-50 p-1 shadow-xl'
 										initial={{ opacity: 0, y: -8, scale: 0.96 }}
 										animate={{ opacity: 1, y: 0, scale: 1 }}
 										exit={{ opacity: 0, y: -8, scale: 0.96 }}
 										transition={{ duration: 0.15 }}>
 										{LANGUAGES.map((option) => (
-											<button key={option.code} lang={option.code} type='button' onClick={() => selectLanguage(option)} className='w-full px-3 py-2 flex items-center justify-between rounded-xl text-left text-sm font-normal text-forest-800 hover:bg-cream-200' role='option' aria-selected={language === option.code}>
+											<button key={option.code} lang={option.code} type='button' onClick={() => selectLanguage(option)} className='w-full px-3 py-2 flex items-center justify-between rounded-xl text-left text-sm font-normal text-neutral-800 hover:bg-cream-200' role='option' aria-selected={language === option.code}>
 												{option.label}
 
 												{language === option.code && (
@@ -178,7 +178,7 @@ const Header = () => {
 			</nav>
 
 			<div role='status' className='fixed inset-x-4 bottom-6 mx-auto w-fit max-w-[calc(100%-2rem)] xl:absolute xl:top-full xl:bottom-auto xl:mt-2'>
-				{error && <p className='rounded-xl bg-cream-50 px-4 py-2 text-base font-normal text-forest-800 shadow-md'>{tr(error)}</p>}
+				{error && <p className='rounded-xl bg-cream-50 px-4 py-2 text-base font-normal text-neutral-800 shadow-md'>{tr(error)}</p>}
 			</div>
 		</motion.header>
 	);

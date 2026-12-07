@@ -7,7 +7,7 @@ const ExplorePage = () => {
 	const { tr } = useTranslation();
 
 	return (
-		<main className='main text-forest-950 dark:text-cream-50'>
+		<main className='main text-neutral-950 dark:text-cream-50'>
 			<PageHero title={tr('Explore')} description={tr("Discover woodland trails, curious wildlife, and the natural beauty of St. Margaret's Bay.")} />
 
 			<section className={PAGE_SHELL} aria-labelledby='explore-paths'>
@@ -25,8 +25,8 @@ const ExplorePage = () => {
 
 				<ul className='mt-8 grid gap-6 md:grid-cols-3'>
 					{EXPLORE_HABITATS.map(({ title, description, icon: Icon }) => (
-						<li key={title} className='border-t border-forest-800/15 pt-5 dark:border-cream-300/20'>
-							<Icon className='size-7 text-forest-700 dark:text-sage-300' aria-hidden='true' />
+						<li key={title} className='border-t border-neutral-800/15 pt-5 dark:border-cream-300/20'>
+							<Icon className='size-7 text-neutral-700 dark:text-cream-300' aria-hidden='true' />
 							<h3 className='mt-3 text-2xl font-normal'>{tr(title)}</h3>
 							<p className='mt-2'>{tr(description)}</p>
 						</li>
@@ -37,7 +37,7 @@ const ExplorePage = () => {
 			</section>
 
 			<section className={`${PAGE_SHELL} pb-20`}>
-				<div className='rounded-4xl bg-forest-800 dark:bg-forest-950 p-8 sm:p-12 text-cream-50 flex flex-col md:flex-row md:items-center md:justify-between gap-8'>
+				<div className='rounded-4xl bg-neutral-800 dark:bg-neutral-950 p-8 sm:p-12 text-cream-50 flex flex-col md:flex-row md:items-center md:justify-between gap-8'>
 					<SectionHeader eyebrow='Family activities' inverse title='Exploring with children?' subtitle='Try a short animal quiz, a nature matching game, and stories from the trees.' />
 					<Button to='/kids' variant='secondary' size='lg'>
 						{tr('Visit the Kids Zone')} <ArrowRight aria-hidden='true' className='size-5' />

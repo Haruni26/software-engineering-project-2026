@@ -40,9 +40,9 @@ const LANGUAGES = [
 ] as const;
 
 const PAGE_SHELL = 'w-full max-w-340 mx-auto px-4 sm:px-6 lg:px-8';
-const SECTION_PANEL = 'grid gap-8 rounded-4xl bg-sage-100 p-6 dark:bg-forest-600 sm:p-8 lg:gap-10 lg:p-10';
+const SECTION_PANEL = 'grid gap-8 rounded-4xl bg-cream-200 p-6 dark:bg-neutral-700 sm:p-8 lg:gap-10 lg:p-10';
 const SECTION_CARD_GRID = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3';
-const SECTION_CTA = 'flex flex-col gap-6 rounded-4xl bg-forest-800 p-6 text-cream-50 dark:bg-forest-950 sm:p-8 md:flex-row md:items-center md:justify-between lg:p-10';
+const SECTION_CTA = 'flex flex-col gap-6 rounded-4xl bg-neutral-800 p-6 text-cream-50 dark:bg-neutral-950 sm:p-8 md:flex-row md:items-center md:justify-between lg:p-10';
 
 const ANIMAL_HABITATS: HabitatType[] = [
 	{

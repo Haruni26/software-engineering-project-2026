@@ -16,7 +16,7 @@ const SectionHeader = ({ id, eyebrow, title, subtitle, className, inverse }: Sec
 	return (
 		<div className={cn('min-w-0 max-w-2xl wrap-anywhere', className)}>
 			{eyebrow && (
-				<p className={cn('mb-2 text-base font-normal uppercase tracking-normal', inverse ? 'text-sage-300' : 'text-forest-700 dark:text-sage-300')}>
+				<p className={cn('mb-2 text-base font-normal uppercase tracking-normal', inverse ? 'text-cream-300' : 'text-neutral-700 dark:text-cream-300')}>
 					{tr(eyebrow)}
 				</p>
 			)}

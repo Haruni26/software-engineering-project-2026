@@ -11,7 +11,7 @@ const VisitPage = () => {
 	const { tr } = useTranslation();
 
 	return (
-		<main className='main text-forest-950 dark:text-cream-50'>
+		<main className='main text-neutral-950 dark:text-cream-50'>
 			<PageHero title={tr('Plan your visit')} description={tr('A little preparation helps you enjoy the woodland and care for the living things around you.')} />
 
 			<section className={PAGE_SHELL} aria-labelledby='visit-map-heading'>
@@ -27,14 +27,14 @@ const VisitPage = () => {
 								{tr('Open full-size map (new tab)')}
 							</a>
 
-							<a href={WoodlandMap} download='woodland-map.png' className='btn min-h-11 rounded-xl border border-forest-700 px-4 text-base text-forest-800 hover:bg-cream-100 dark:border-cream-300 dark:text-cream-50 dark:hover:bg-forest-800'>
+							<a href={WoodlandMap} download='woodland-map.png' className='btn min-h-11 rounded-xl border border-neutral-700 px-4 text-base text-neutral-800 hover:bg-cream-100 dark:border-cream-300 dark:text-cream-50 dark:hover:bg-neutral-800'>
 								<Download className='size-4 shrink-0' aria-hidden='true' />
 								{tr('Download map')}
 							</a>
 						</div>
 					</div>
 
-					<figure className='min-w-0 overflow-hidden rounded-3xl border border-forest-800/10 bg-cream-50 dark:border-cream-300/20 dark:bg-forest-800'>
+					<figure className='min-w-0 overflow-hidden rounded-3xl border border-neutral-800/10 bg-cream-50 dark:border-cream-300/20 dark:bg-neutral-800'>
 						<img src={WoodlandMap} alt={tr(mapDescription)} width={1254} height={1254} decoding='async' className='aspect-square w-full bg-white object-contain' />
 						<figcaption className='p-4'>
 							<AudioButton text={mapDescription} translations={{ fr: tr(mapDescription) }} label='Read image description' className='max-w-full whitespace-normal text-left wrap-anywhere' />

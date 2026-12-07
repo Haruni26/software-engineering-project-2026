@@ -8,7 +8,7 @@ const AboutPage = () => {
 	const { tr } = useTranslation();
 
 	return (
-		<main className='main text-forest-950 dark:text-cream-50'>
+		<main className='main text-neutral-950 dark:text-cream-50'>
 			<PageHero title={tr('About')} description={tr('Learn about the woodland, the people who look after it, and why St. Margaret’s Bay is worth protecting.')} />
 
 			<section className={PAGE_SHELL} aria-labelledby='about-intro'>
@@ -17,7 +17,7 @@ const AboutPage = () => {
 						<SectionHeader id='about-intro' eyebrow='Conservation area' title='A woodland on the bay' subtitle='Woodland Conservation Area protects forest, streams, and wetlands on the shore of St. Margaret’s Bay, a short drive west of Halifax on Nova Scotia’s Atlantic coast.' />
 						<p className='mt-4 max-w-2xl text-base leading-relaxed'>{tr('It is a place to walk, listen, and learn, for families, visitors, and anyone curious about the Acadian forest.')}</p>
 					</div>
-					<p className='border-l-2 border-forest-700 pl-4 text-base leading-relaxed dark:border-sage-300'>{tr('St. Margaret’s Bay is part of Mi’kma’ki, the ancestral and unceded territory of the Mi’kmaq. We are grateful to care for and learn from this land.')}</p>
+					<p className='border-l-2 border-neutral-700 pl-4 text-base leading-relaxed dark:border-cream-300'>{tr('St. Margaret’s Bay is part of Mi’kma’ki, the ancestral and unceded territory of the Mi’kmaq. We are grateful to care for and learn from this land.')}</p>
 				</div>
 			</section>
 

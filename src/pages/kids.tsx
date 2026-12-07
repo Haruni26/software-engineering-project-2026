@@ -7,11 +7,11 @@ import type { ActivityLayoutProps } from '@/types';
 import { ArrowRight, Check, RotateCcw, TreePine } from 'lucide-react';
 import { useState } from 'react';
 
-const GAME_BOARD_CLASSES = 'mx-auto grid max-w-5xl gap-4 rounded-4xl bg-sage-100 p-3 dark:bg-forest-950 sm:gap-5 sm:p-5';
-const GAME_BAR_CLASSES = 'flex flex-wrap items-center gap-3 rounded-3xl bg-cream-100 px-4 py-3 dark:bg-forest-800';
-const GAME_PANEL_CLASSES = 'flex min-w-0 flex-col rounded-3xl bg-cream-100 p-3 dark:bg-forest-800 sm:p-4';
+const GAME_BOARD_CLASSES = 'mx-auto grid max-w-5xl gap-4 rounded-4xl bg-cream-200 p-3 dark:bg-neutral-950 sm:gap-5 sm:p-5';
+const GAME_BAR_CLASSES = 'flex flex-wrap items-center gap-3 rounded-3xl bg-cream-100 px-4 py-3 dark:bg-neutral-800';
+const GAME_PANEL_CLASSES = 'flex min-w-0 flex-col rounded-3xl bg-cream-100 p-3 dark:bg-neutral-800 sm:p-4';
 const GAME_TILE_CLASSES =
-	'flex min-w-0 flex-col overflow-hidden rounded-2xl border border-forest-800/15 bg-cream-50 text-base text-forest-950 hover:border-forest-700 dark:border-cream-300/15 dark:bg-forest-950 dark:text-cream-50 dark:hover:border-sage-300 aria-pressed:border-forest-700 aria-pressed:bg-cream-300 dark:aria-pressed:border-sage-300 dark:aria-pressed:bg-cream-300 dark:aria-pressed:text-forest-950 disabled:opacity-65';
+	'flex min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-800/15 bg-cream-50 text-base text-neutral-950 hover:border-neutral-700 dark:border-cream-300/15 dark:bg-neutral-950 dark:text-cream-50 dark:hover:border-cream-300 aria-pressed:border-neutral-700 aria-pressed:bg-cream-300 dark:aria-pressed:border-cream-300 dark:aria-pressed:bg-cream-300 dark:aria-pressed:text-neutral-950 disabled:opacity-65';
 
 const GameProgress = ({ label, value, total }: { label: string; value: number; total: number }) => (
 	<div className={`${GAME_BAR_CLASSES} justify-between`}>
@@ -19,7 +19,7 @@ const GameProgress = ({ label, value, total }: { label: string; value: number; t
 
 		<div role='progressbar' aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={total} className='flex gap-1.5'>
 			{Array.from({ length: total }, (_, index) => (
-				<span key={index} className={`h-2 w-7 rounded-full sm:w-10 ${index < value ? 'bg-forest-700 dark:bg-sage-300' : 'bg-forest-800/20 dark:bg-cream-300/20'}`} />
+				<span key={index} className={`h-2 w-7 rounded-full sm:w-10 ${index < value ? 'bg-neutral-700 dark:bg-cream-300' : 'bg-neutral-800/20 dark:bg-cream-300/20'}`} />
 			))}
 		</div>
 	</div>
@@ -29,7 +29,7 @@ const KidsPage = () => {
 	const { tr } = useTranslation();
 
 	return (
-		<main className='main text-forest-950 dark:text-cream-50'>
+		<main className='main text-neutral-950 dark:text-cream-50'>
 			<PageHero title={tr('Kids Zone')} description={tr('Play, listen, and discover what makes the woodland special')} />
 
 			<section className={`${PAGE_SHELL} pb-20`} aria-labelledby='activities-heading'>
@@ -39,7 +39,7 @@ const KidsPage = () => {
 						<img src={KidsImage} alt='' className='size-20 shrink-0 object-contain sm:size-28' />
 					</div>
 
-					<ul className={`${SECTION_CARD_GRID} rounded-4xl bg-forest-800 p-3 shadow-xl dark:bg-cream-300 sm:p-5`}>
+					<ul className={`${SECTION_CARD_GRID} rounded-4xl bg-neutral-800 p-3 shadow-xl dark:bg-cream-300 sm:p-5`}>
 						{KIDS_ACTIVITIES.map(({ title, text, to, image, action, icon }) => (
 							<li key={to} className='min-w-0'>
 								<Card title={title} desc={text} to={to} image={image} action={action} icon={icon} />
@@ -56,7 +56,7 @@ const ActivityLayout = ({ title, description, children }: ActivityLayoutProps) =
 	const { tr } = useTranslation();
 
 	return (
-		<main className='main text-forest-950 dark:text-cream-50'>
+		<main className='main text-neutral-950 dark:text-cream-50'>
 			<PageHero title={tr(title)} description={tr(description)} />
 			<div className={`${PAGE_SHELL} pb-20`}>{children}</div>
 		</main>
@@ -161,7 +161,7 @@ const NatureMatchingPage = () => {
 
 								return (
 									<button key={name} type='button' className={`${GAME_TILE_CLASSES} min-h-22 items-center justify-center gap-2 px-2 py-2 text-center`} disabled={!selected || isMatched} onClick={() => chooseHome(name)}>
-										<span className='grid size-11 place-items-center rounded-2xl bg-sage-100 text-forest-700 dark:bg-forest-700 dark:text-sage-300'>
+										<span className='grid size-11 place-items-center rounded-2xl bg-cream-200 text-neutral-700 dark:bg-neutral-700 dark:text-cream-300'>
 											<Icon aria-hidden='true' className='size-6' />
 										</span>
 

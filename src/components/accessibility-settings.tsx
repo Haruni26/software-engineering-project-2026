@@ -54,7 +54,7 @@ const AccessibilitySettings = () => {
 						event.currentTarget.close();
 					}
 				}}
-				className='fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-forest-800/20 bg-cream-50 p-5 text-forest-900 shadow-xl backdrop:bg-black/60 dark:border-cream-300/20 dark:bg-forest-900 dark:text-cream-300 outline-none ring-0 focus:outline-none focus:ring-0'>
+				className='fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-neutral-800/20 bg-cream-50 p-5 text-neutral-900 shadow-xl backdrop:bg-black/60 dark:border-cream-300/20 dark:bg-neutral-900 dark:text-cream-300 outline-none ring-0 focus:outline-none focus:ring-0'>
 				<div className='flex items-start justify-between gap-3'>
 					<h2 id='accessibility-title' className='text-xl font-normal'>
 						{tr('Accessibility settings')}
