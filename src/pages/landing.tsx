@@ -1,8 +1,8 @@
 import { FEATURE_CARDS, KIDS_CARDS } from '@/constants';
-import BackgroundImage from '@/assets/img/background.png';
-import KidImage from '@/assets/img/kid.png';
-import LandscapeImage from '@/assets/img/landscape.png';
-import TreesImage from '@/assets/img/trees.png';
+import BackgroundImage from '@/assets/img/background.webp';
+import KidImage from '@/assets/img/kid.webp';
+import LandscapeImage from '@/assets/img/landscape.webp';
+import TreesImage from '@/assets/img/trees.webp';
 import { AudioButton, Button, Card, SectionHeader } from '@/components';
 import { useTranslation } from '@/contexts';
 import { ArrowRight, Compass, Leaf } from 'lucide-react';
@@ -78,7 +78,7 @@ const LandingPage = () => {
 	return (
 		<main className='main'>
 			<section ref={heroRef} className='relative isolate min-h-[calc(100dvh-5.5rem)] flex items-center overflow-hidden bg-mist-300'>
-				<img ref={backgroundRef} className='absolute inset-0 -z-30 select-none size-full origin-center object-cover object-center will-change-transform' src={BackgroundImage} alt={tr("Illustrated woodland overlooking St. Margaret's Bay with a deer, evergreen trees, and a young explorer")} />
+				<img fetchPriority='high' decoding='async' ref={backgroundRef} className='absolute inset-0 -z-30 select-none size-full origin-center object-cover object-center will-change-transform' src={BackgroundImage} alt={tr("Illustrated woodland overlooking St. Margaret's Bay with a deer, evergreen trees, and a young explorer")} />
 				<div className='absolute inset-0 -z-20 select-none bg-black/60' aria-hidden='true' />
 
 				<div className='relative z-10 w-full max-w-7xl mx-auto -mt-20 px-5 pt-12 sm:pt-16 lg:pt-20 flex flex-col items-center text-center'>
@@ -143,7 +143,7 @@ const LandingPage = () => {
 					</div>
 
 					<div className='relative min-h-72 lg:min-h-full rounded-4xl bg-sage-200 overflow-hidden'>
-						<img className='size-full object-cover transition-transform duration-700 hover:scale-105' src={LandscapeImage} alt={tr('Woodland landscape')} />
+						<img loading='lazy' decoding='async' className='size-full object-cover transition-transform duration-700 hover:scale-105' src={LandscapeImage} alt={tr('Woodland landscape')} />
 
 						<div className='absolute inset-0 bg-linear-to-t from-forest-950/60 via-transparent to-transparent' />
 
@@ -158,7 +158,7 @@ const LandingPage = () => {
 			<section className='relative z-10 w-full px-4 sm:px-8 lg:px-12'>
 				<div className='max-w-360 mx-auto p-3 sm:p-5 grid lg:grid-cols-[.9fr_1.1fr] gap-3 sm:gap-5 rounded-4xl bg-forest-800 dark:bg-cream-300 shadow-xl text-cream-50 overflow-hidden'>
 					<div className='relative min-h-80 p-6 flex items-end rounded-4xl bg-linear-to-b from-mist-200 to-mist-100 overflow-hidden'>
-						<img className='absolute inset-x-0 bottom-0 h-[92%] w-full mx-auto object-contain object-bottom transition-all duration-500 hover:scale-105' src={TreesImage} alt={tr('Illustration of a red maple tree')} />
+						<img loading='lazy' decoding='async' className='absolute inset-x-0 bottom-0 h-[92%] w-full mx-auto object-contain object-bottom transition-all duration-500 hover:scale-105' src={TreesImage} alt={tr('Illustration of a red maple tree')} />
 
 						<div className='relative z-10 max-w-xs p-4 inline-flex items-center justify-center rounded-2xl bg-cream-50/90 font-normal text-base text-forest-900 shadow-lg backdrop-blur-sm'>
 							<p>{tr('“I have watched this forest change for over 100 years”')}</p>
@@ -200,7 +200,7 @@ const LandingPage = () => {
 
 			<section className='relative z-10 w-full px-4 sm:px-8 lg:px-12 mb-20'>
 				<div className='p-6 flex items-center gap-3'>
-					<img className='h-20 w-auto shrink-0 transition-all duration-300 hover:scale-105' src={KidImage} alt={tr('Kid')} />
+					<img loading='lazy' decoding='async' className='h-20 w-auto shrink-0 transition-all duration-300 hover:scale-105' src={KidImage} alt={tr('Kid')} />
 
 					<SectionHeader className='text-forest-950 dark:text-cream-50' eyebrow='Games and stories' title='Kids Zone' subtitle='Play, learn and explore the forest!' />
 				</div>

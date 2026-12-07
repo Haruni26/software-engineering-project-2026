@@ -1,5 +1,5 @@
 import { FOOTER_LINKS } from '@/constants';
-import TreesImage from '@/assets/img/trees.png';
+import TreesImage from '@/assets/img/trees.webp';
 import type { TreeStyleType } from '@/types';
 import { useTranslation } from '@/contexts';
 import { ArrowUpRight, MapPin } from 'lucide-react';
@@ -110,7 +110,7 @@ const Footer = () => {
 								animationDelay: `${(idx + layerIndex * 3) * 0.12}s`,
 							};
 
-							return <img key={idx} src={TreesImage} alt='' aria-hidden='true' draggable={false} className='tree-sway relative min-w-0 flex-1 object-contain object-bottom' style={treeStyle} />;
+							return <img loading='lazy' decoding='async' key={idx} src={TreesImage} alt='' aria-hidden='true' draggable={false} className='tree-sway relative min-w-0 flex-1 object-contain object-bottom' style={treeStyle} />;
 						})}
 					</div>
 				))}

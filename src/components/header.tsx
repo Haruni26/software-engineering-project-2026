@@ -1,4 +1,4 @@
-import TreeIcon from '@/assets/img/tree-icon.png';
+import TreeIcon from '@/assets/img/tree-icon.webp';
 import { LANGUAGES, NAV_LINKS } from '@/constants';
 import { useAudio, useTranslation } from '@/contexts';
 import { cn } from '@/lib';
@@ -87,7 +87,7 @@ const Header = () => {
 			<nav aria-label={t('navigation')} lang={textLanguage('navigation')} className={cn('relative h-22 w-full max-w-340 xl:min-h-22 mx-auto px-4 sm:px-6 lg:px-8 xl:px-4 2xl:px-8 flex flex-col xl:flex-row xl:justify-between xl:gap-3', isNavOpen && 'min-h-dvh overflow-hidden')}>
 				<div className='h-22! w-full xl:w-auto flex items-center justify-between min-w-0 gap-x-1 xl:shrink'>
 					<Link to='/' className='select-none flex flex-row items-center justify-start gap-2 min-w-0' lang={textLanguage('siteName')}>
-						<img className='h-auto w-14 xl:w-11 2xl:w-14 shrink-0' src={TreeIcon} alt='' />
+						<img fetchPriority='high' decoding='async' className='h-auto w-14 xl:w-11 2xl:w-14 shrink-0' src={TreeIcon} alt='' />
 
 						<div className='flex flex-col items-start justify-center'>
 							<span className='font-normal text-xl! xl:text-base! 2xl:text-xl! text-forest-800 dark:text-cream-300 nunito'>{t('siteName')}</span>
