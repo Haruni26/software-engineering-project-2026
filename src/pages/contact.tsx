@@ -22,8 +22,8 @@ const ContactPage = () => {
 					<SectionHeader eyebrow='Questions and feedback' className='mt-4' title='Get in touch' />
 
 					<p className='mt-3'>{tr('Send a question about the conservation area or share feedback about this website.')}</p>
+
 					<p className='mt-3 break-all'>{contactEmail}</p>
-					<p className='mt-3'>{tr(publicInbox ? 'Review and send your message in your email app.' : 'This is a demo form. Messages stay in your browser and are never sent.')}</p>
 
 					<ContactForm {...(publicInbox ? { email: publicInbox } : {})} />
 				</section>

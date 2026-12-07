@@ -183,7 +183,33 @@ These items belong to the language-app project. Activate them only if that proje
 - [ ] Privacy and accessibility: verify text reflects actual mailto, browser preference storage, hosted delivery, audio, motion and feedback behavior. Translate every entry point and verify headers/footers and page heroes in both current site languages.
 - [ ] Recheck release materials against the submitted SRS, STPP and client decisions. Obtain the Brightspace receipts or other evidence before marking any academic deliverable submitted.
 
-## 12. Source index
+## 12. Presentation release verification
+
+The production checks below refer to the version currently served by UGDEV. The final build checks refer to the local working tree based on `cf16e02`. The local fixes still need to be published and the deployed revision recorded.
+
+- [x] Built with the UGDEV base and passed ESLint, Cypress TypeScript checking, and `git diff --check`. Removed the React SVG attribute warnings in the accessibility trigger. The reported Cypress lint issues were already resolved and the example spec is absent.
+- [x] Verified production client-side navigation through Home and the 13 other routes, including Conservation, all four Kids routes, Contact and both legal pages. All rendered page headings. No console warnings or errors were captured in that navigation pass.
+- [x] Fixed direct routing in the local Apache build. The build includes `public/.htaccess`, the Vercel rewrite is present, and React Router renders a bilingual recovery page. Apache verification passed for all 14 valid routes and the unknown route, including browser reloads. A missing static asset still returns HTTP 404.
+- [ ] Publish and recheck routes on UGDEV. The live server returned HTTP 404 for all 13 non-home direct requests before the local Apache fix was published. Confirm UGDEV permits the checked-in override and record the deployed commit.
+- [x] Verified HTTPS and inspected actual production response headers. UGDEV returned HTTP 200 for Home, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, and `Strict-Transport-Security: max-age=0`. No CSP was present on the observed response.
+- [ ] Recheck production CSP after deployment. The proposed Apache CSP served the local app, including scripts and images, during the browser checks. Prerecorded media is still unavailable for CSP verification.
+- [x] Verified static build assets through Apache and the live map link targets. Both live map controls pointed to the same image, with the expected new-tab and download attributes. The built social image and manifest paths are base-aware. The live share-card rendering and actual download remain unchecked.
+- [x] Reviewed and reduced bundle and hero image size. Split routes into on-demand chunks, reducing the largest JS chunk from about 644 kB to 533 kB. Converted the shared hero from 2.58 MB PNG to 298 kB WebP. Vite's 500 kB advisory still applies to the largest chunk.
+- [x] Exercised Nature Matching through all four pairs and replay, and Animal Quiz through a 3/3 score and retry on the deployed build. Added repeatable Cypress smoke specs for both flows, direct/reloaded routes, the missing page, map links, blocked storage and the contact demo.
+- [x] Verified invalid contact submission focuses the name field and a valid sample displays local confirmation. Checked both the live site and final local Apache build. The presentation demo uses local confirmation in place of the STPP email-draft scenario, requires no environment variable, and uses a reserved sample address for testing.
+- [x] Verified English-to-French switching and persistence of French, increased text size and dark theme after reload on UGDEV. Verified the French Visit page and accessibility dialog locally at 390 × 740 and maximum text size after fixing horizontal overflow. Checked the mobile menu, labelled dialog controls, initial focus, Tab staying inside the dialog, Escape, and focus return.
+- [ ] Finish browser verification for blocked storage and full assistive-technology coverage. Theme, text size and language have storage exception handling in source. The blocked-storage Cypress case is written and type-checked.
+- [x] Verified image read-aloud controls for the map and meaningful card images in source. On local Apache, the map control entered playback and pause states, switched to its French label, and was disabled when muted. These are browser speech controls. No actual prerecorded sources are bundled.
+- [ ] Confirm approved recordings and designated images/sections with the client. Once supplied, verify matching assets, on-demand requests, audible playback, navigation cleanup, failure states, and the two-second start target. Audible playback and failed recordings were not verified in the current browser checks.
+- [ ] Confirm trail conditions, access, parking, hours and accessibility with the site owner. The site directs visitors to confirm these details before travel. Removed unsupported featured-tree age and canopy-height numbers and the unsupported age claim from the local homepage.
+- [ ] Confirm site-owner decisions for location-based Talking Trees. The working release presents online tree stories. Station locations and unlock requirements are unverified.
+- [ ] Confirm approved translations, canonical locale URLs, and publishing scope for crawler-readable content. The current initial HTML is a client-rendered mount. Pre-rendering, translated URLs, hreflang, robots.txt and sitemap remain open.
+- [x] Ran `npm audit` successfully. The registry reported zero vulnerabilities for the checked dependency tree. Verified the local build output and documented the UGDEV deployment and Apache requirements in the README.
+- [ ] Confirm the editor release scope and hosting setup. The SRS requires protected audio uploads. The static presentation deployment has no approved editor identities, authentication service, or private audio storage. Authentication, upload validation, replacement and session checks remain open.
+- [ ] Run the Cypress component and E2E suites. Cypress 16.2.1 was installed and verified, but the Electron process aborted with `SIGABRT` (exit 134) before running specs. The browser smoke results above were obtained independently.
+- [ ] Confirm file-level React authorship and complete course-standard documentation. The source scan found no standard author headers. Full per-file attribution needs team confirmation before sign-off.
+
+## 13. Source index
 
 Paths below are relative to this checkout. The underscore variants remain individually indexed even where extracted text matches. Assignment briefs control grading; team plans record commitments; client notes record stakeholder priorities; lecture examples inform technique.
 

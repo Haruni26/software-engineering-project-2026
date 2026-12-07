@@ -1,4 +1,4 @@
-import ExploreHeroImage from '@/assets/img/background.png';
+import ExploreHeroImage from '@/assets/img/background.webp';
 import { PAGE_SHELL } from '@/constants';
 import { useEffect, useId, useRef, type FC } from 'react';
 

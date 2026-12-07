@@ -9,8 +9,12 @@ const ThemeProvider: FC<PropsWithChildren> = ({ children }) => {
 			return 'system';
 		}
 
-		const storedTheme = window.localStorage.getItem('theme');
-		return storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system' ? storedTheme : 'system';
+		try {
+			const storedTheme = window.localStorage.getItem('theme');
+			return storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system' ? storedTheme : 'system';
+		} catch {
+			return 'system';
+		}
 	});
 
 	const [isSystemDarkMode, setIsSystemDarkMode] = useState<boolean>(() => typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -31,7 +35,11 @@ const ThemeProvider: FC<PropsWithChildren> = ({ children }) => {
 	useEffect(() => {
 		const isDarkMode = theme === 'dark' || (theme === 'system' && isSystemDarkMode);
 		document.documentElement.classList.toggle('dark', isDarkMode);
-		window.localStorage.setItem('theme', theme);
+		try {
+			window.localStorage.setItem('theme', theme);
+		} catch {
+			// The preference still applies for the current page.
+		}
 	}, [isSystemDarkMode, theme]);
 
 	return (

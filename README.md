@@ -23,7 +23,7 @@ Use `npm ci` rather than `npm install` so the versions in `package-lock.json` ar
 
 ## Configure
 
-Copy the example environment file and fill in the public inbox the contact form should write to:
+The local contact demo requires no environment variables. To enable email drafts, copy the example environment file and set a public inbox:
 
 ```bash
 cp .env.example .env
@@ -33,7 +33,7 @@ cp .env.example .env
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `VITE_CONTACT_EMAIL` | Address the contact form builds its email draft for. Without it the form runs as a local demo and shows a confirmation. |
 
-The same variable has to be set in the Vercel project settings for the deployed site, to enable email drafts on the live site.
+Set the same variable in the Vercel project settings to enable email drafts on the live site. The presentation demo uses a local confirmation in place of the STPP email-draft scenario.
 
 ## Run
 
@@ -58,7 +58,7 @@ To deploy the latest changes pushed to GitHub, run this from the `main` branch o
 cd ~/software-engineering-project-2026 && git pull --ff-only origin main && npm ci && npm run build -- --base=/~group27F/ && cp -a dist/. ~/public_html/
 ```
 
-Open [the UGDEV site](https://ugdev.cs-smu.ca/~group27F/) after deployment.
+Open [the UGDEV site](https://ugdev.cs-smu.ca/~group27F/) after deployment. The copy includes `public/.htaccess` from the build output. It configures Apache to serve the React app on HTML navigations and sets response headers when `mod_headers` is enabled. UGDEV must allow these directives. If Apache returns 500 after publishing, restore the previous `.htaccess` and confirm the permitted overrides with the server administrator.
 
 ## Test
 
@@ -84,6 +84,12 @@ $env:VITE_CONTACT_EMAIL="woodland@example.org"; npm run dev
 ```
 
 `cypress.config.ts` points the end-to-end suite at `http://localhost:5173`.
+
+To test the local contact demo and presentation routes, start the dev server without `VITE_CONTACT_EMAIL` and run:
+
+```bash
+npm run test:e2e -- --spec cypress/e2e/release-smoke.cy.ts
+```
 
 ### What is covered
 

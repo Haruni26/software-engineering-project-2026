@@ -87,9 +87,9 @@ const Header = () => {
 			<nav aria-label={t('navigation')} lang={textLanguage('navigation')} className={cn('relative h-22 w-full max-w-340 xl:min-h-22 mx-auto px-4 sm:px-6 lg:px-8 xl:px-4 2xl:px-8 flex flex-col xl:flex-row xl:justify-between xl:gap-3', isNavOpen && 'min-h-dvh overflow-hidden')}>
 				<div className='h-22! w-full xl:w-auto flex items-center justify-between min-w-0 gap-x-1 xl:shrink'>
 					<Link to='/' className='select-none flex flex-row items-center justify-start gap-2 min-w-0' lang={textLanguage('siteName')}>
-						<img className='h-auto w-14 xl:w-11 2xl:w-14 shrink-0' src={TreeIcon} alt='' />
+						<img className='h-auto w-10 sm:w-14 xl:w-11 2xl:w-14 shrink-0' src={TreeIcon} alt='' />
 
-						<div className='flex flex-col items-start justify-center'>
+						<div className='flex min-w-0 flex-col items-start justify-center wrap-anywhere'>
 							<span className='font-normal text-xl! xl:text-base! 2xl:text-xl! text-forest-800 dark:text-cream-300 nunito'>{t('siteName')}</span>
 
 							<p className='-mt-1 font-normal text-sm! text-neutral-600 dark:text-neutral-200 nunito' lang={textLanguage('location')}>

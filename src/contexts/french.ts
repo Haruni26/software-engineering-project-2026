@@ -37,6 +37,8 @@ export const french: Record<string, string> = {
 	'Check current access and trail conditions before you go.': 'Vérifiez les conditions d’accès et l’état des sentiers avant de partir.',
 	'Open full-size map (new tab)': 'Ouvrir la carte en pleine taille (nouvel onglet)',
 	'Download map': 'Télécharger la carte',
+	'Read image description': 'Écouter la description de l’image',
+	'Every season brings changes to the woodland.': 'Chaque saison transforme le boisé.',
 	'Illustrated map with a yellow loop through the woodland, starting near the church and passing a well, birch grove, wetland and dock.': 'Carte illustrée montrant une boucle jaune dans le boisé qui part près de l’église et passe par un puits, une boulaie, un milieu humide et un quai.',
 	'Woodland map illustration provided with the course materials.': 'Carte illustrée du boisé fournie dans le matériel du cours.',
 	'Conservation area': 'Aire de conservation',

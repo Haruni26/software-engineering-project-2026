@@ -19,20 +19,28 @@ const Card = ({ title, desc, to, image, imageAlt, imageFit = 'contain', icon: Ic
 	return (
 		<article className='flex h-full flex-col overflow-hidden rounded-4xl bg-sage-100 text-forest-950 dark:bg-forest-600 dark:text-cream-50 border border-forest-800/10 dark:border-white/10'>
 			{image && (
-				<div className='h-52 flex items-center justify-center overflow-hidden'>
+				<div className='relative h-52 flex items-center justify-center overflow-hidden'>
 					<img src={image} alt={imageAlt ? tr(imageAlt) : ''} loading='lazy' decoding='async' className={imageFit === 'cover' ? 'h-full w-full object-cover' : 'h-full w-full object-contain'} />
+					{imageAlt && (
+						<AudioButton
+							text={imageAlt}
+							translations={{ fr: tr(imageAlt) }}
+							label='Read image description'
+							className='absolute right-2 bottom-2 max-w-[calc(100%-1rem)] whitespace-normal text-left'
+						/>
+					)}
 				</div>
 			)}
 
 			<div className='p-4 flex flex-1 flex-col bg-cream-100/85 dark:bg-forest-800/90'>
-				<div className='flex items-center justify-between gap-3'>
-					<Icon className='size-7 shrink-0 text-forest-700 dark:text-sage-300' aria-hidden='true' />
+				<div className='flex flex-wrap items-center gap-3'>
+					<Icon className='size-7 shrink-0 shrink-0 text-forest-700 dark:text-sage-300' aria-hidden='true' />
 					{singleLineTitle ? (
 						<div className='@container min-w-0 flex-1'>
 							<h3 className='truncate text-[clamp(0.875rem,8cqi,1.5rem)] font-normal' title={heading}>{heading}</h3>
 						</div>
 					) : (
-						<h3 className='text-2xl font-normal'>{heading}</h3>
+						<h3 className='min-w-0 flex-1 wrap-anywhere text-2xl font-normal'>{heading}</h3>
 					)}
 					<AudioButton className='size-9 ml-auto' text={`${title}. ${desc}`} translations={narration} />
 				</div>

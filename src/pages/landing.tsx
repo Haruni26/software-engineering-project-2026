@@ -1,5 +1,5 @@
 import { FEATURE_CARDS, KIDS_CARDS } from '@/constants';
-import BackgroundImage from '@/assets/img/background.png';
+import BackgroundImage from '@/assets/img/background.webp';
 import KidImage from '@/assets/img/kid.png';
 import LandscapeImage from '@/assets/img/landscape.png';
 import TreesImage from '@/assets/img/trees.png';
@@ -124,12 +124,7 @@ const LandingPage = () => {
 							subtitle='Woodland connects forests, lakes, wildlife and people. Every visit helps us understand this place and care for it for generations to come.'
 						/>
 
-						<div className='mt-10 grid grid-cols-3 gap-3 border-t border-forest-800/20 dark:border-white/15 pt-6 sm:gap-6'>
-							<div>
-								<p className='text-2xl font-normal text-forest-700 dark:text-sage-300 sm:text-3xl'>100+</p>
-								<p className='mt-1 text-base text-forest-800 dark:text-muted-green-400'>{tr('years of stories')}</p>
-							</div>
-
+						<div className='mt-10 grid grid-cols-2 gap-3 border-t border-forest-800/20 dark:border-white/15 pt-6 sm:gap-6'>
 							<div>
 								<p className='text-2xl font-normal text-forest-700 dark:text-sage-300 sm:text-3xl'>4</p>
 								<p className='mt-1 text-base text-forest-800 dark:text-muted-green-400'>{tr('ways to explore')}</p>
@@ -161,8 +156,8 @@ const LandingPage = () => {
 						<img className='absolute inset-x-0 bottom-0 h-[92%] w-full mx-auto object-contain object-bottom transition-all duration-500 hover:scale-105' src={TreesImage} alt={tr('Illustration of a red maple tree')} />
 
 						<div className='relative z-10 max-w-xs p-4 inline-flex items-center justify-center rounded-2xl bg-cream-50/90 font-normal text-base text-forest-900 shadow-lg backdrop-blur-sm'>
-							<p>{tr('“I have watched this forest change for over 100 years”')}</p>
-							<AudioButton text='I have watched this forest change for over 100 years.' translations={{ fr: 'Je regarde cette forêt évoluer depuis plus de cent ans.' }} />
+							<p>{tr('Every season brings changes to the woodland.')}</p>
+							<AudioButton text='Every season brings changes to the woodland.' translations={{ fr: 'Chaque saison transforme le boisé.' }} />
 						</div>
 					</div>
 
@@ -178,19 +173,6 @@ const LandingPage = () => {
 							<span className='text-5xl' aria-hidden='true'>
 								🍁
 							</span>
-						</div>
-
-						<div className='mt-8 grid gap-3 sm:grid-cols-3'>
-							{[
-								['100+', tr('years growing')],
-								['25m', tr('canopy height')],
-								['4', tr('seasons of color')],
-							].map(([value, label]) => (
-								<div key={label} className='rounded-2xl border border-white/10 bg-white/5 p-4'>
-									<p className='text-2xl font-normal text-sage-300'>{value}</p>
-									<p className='mt-1 text-base text-muted-green-400'>{label}</p>
-								</div>
-							))}
 						</div>
 
 						<AudioButton label='Listen to a tree' text='Learn more about the red maple and its role in the forest.' translations={{ fr: 'Découvrez l’érable rouge et son rôle dans la forêt.' }} className='mt-8' />

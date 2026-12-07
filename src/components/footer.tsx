@@ -12,8 +12,8 @@ const Footer = () => {
 	return (
 		<footer className='relative bg-forest-900 text-cream-300 overflow-hidden selection:bg-sage-200! selection:text-forest-900!'>
 			<div className='relative z-10 max-w-7xl mx-auto px-6 pt-16 pb-8 sm:px-10 lg:px-12'>
-				<div className='grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-x-8 gap-y-12'>
-					<div className='max-w-xs col-span-2 md:col-span-1'>
+				<div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-x-8 gap-y-12'>
+					<div className='max-w-xs sm:col-span-2 md:col-span-1'>
 						<Link to='/' className='select-none flex flex-col items-start justify-center gap-2 shrink-0 font-normal text-xl! text-white nunito' aria-label={tr('Woodland Conservation Area')}>
 							{tr('Woodland Conservation Area')}
 						</Link>
@@ -32,13 +32,13 @@ const Footer = () => {
 					</div>
 
 					{Object.entries(FOOTER_LINKS).map(([title, links]) => (
-						<nav key={title} aria-label={tr(title)}>
+						<nav key={title} aria-label={tr(title)} className='min-w-0'>
 							<p className='mb-5 font-normal text-base text-muted-green-200 tracking-wide'>{tr(title)}</p>
 
 							<ul className='space-y-3.5'>
 								{links.map((link, idx: number) => (
 									<li key={idx}>
-										<Link to={link?.href} className='group inline-flex items-center gap-1 text-base text-muted-green-400 hover:text-white'>
+										<Link to={link?.href} className='group inline-flex max-w-full flex-wrap items-center gap-1 text-base text-muted-green-400 hover:text-white'>
 											{tr(link.label)}
 											<ArrowUpRight className='size-3.5 transition-all opacity-0 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100' />
 										</Link>

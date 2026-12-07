@@ -19,15 +19,19 @@ type ContactFormProps = {
 };
 
 const ContactForm = (props: ContactFormProps) => {
+	const { tr } = useTranslation();
 	const { email, onOpenDraft } = props;
 	const draftMode = 'email' in props;
-	const { tr } = useTranslation();
-	const [submitted, setSubmitted] = useState(false);
+
+	const [submitted, setSubmitted] = useState<boolean>(false);
 	const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string[]>>>({});
 
 	const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		if (draftMode && !email) return;
+
+		if (draftMode && !email) {
+			return;
+		}
 
 		setSubmitted(false);
 
@@ -54,8 +58,13 @@ const ContactForm = (props: ContactFormProps) => {
 			const { name, email: replyEmail, subject, message } = result.data;
 			const body = `${message}\r\n\r\n${tr('From:')} ${name}\r\n${tr('Reply email:')} ${replyEmail}`;
 			const href = `mailto:${email}?subject=${encodeURIComponent(subject.replace(/[\r\n]/g, ' '))}&body=${encodeURIComponent(body)}`;
-			if (onOpenDraft) onOpenDraft(href);
-			else window.location.href = href;
+
+			if (onOpenDraft) {
+				onOpenDraft(href);
+			} else {
+				window.location.href = href;
+			}
+
 			return;
 		}
 
@@ -85,7 +94,9 @@ const ContactForm = (props: ContactFormProps) => {
 						<label htmlFor={id} className='text-base font-normal'>
 							{tr(field.label)}
 						</label>
+
 						{field.name === 'message' ? <textarea {...inputProps} rows={5} minLength={10} /> : <input {...inputProps} type={field.type} autoComplete={field.autoComplete} />}
+
 						{error && (
 							<p id={`${id}-error`} className='text-base'>
 								{tr(error)}
@@ -99,8 +110,10 @@ const ContactForm = (props: ContactFormProps) => {
 				<Button type='submit' size='lg' disabled={draftMode && !email}>
 					{tr(draftMode ? 'Open email draft' : 'Send message')}
 				</Button>
-				{draftMode && !email && <p>{tr('Email drafts are unavailable until a public inbox is configured.')}</p>}
+
+				{draftMode && !email && <p>{tr('Email drafts are unavailable until a public inbox is configured')}</p>}
 			</div>
+
 			<p role='status'>{submitted && tr('Thanks for your message. Your demo submission is complete.')}</p>
 		</form>
 	);

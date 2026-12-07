@@ -18,13 +18,21 @@ const TextSizeProvider: FC<PropsWithChildren> = ({ children }) => {
 			return 0;
 		}
 
-		const storedIndex = Number(window.localStorage.getItem('text-size'));
-		return Number.isInteger(storedIndex) && storedIndex >= 0 && storedIndex < TEXT_SCALES.length ? storedIndex : 0;
+		try {
+			const storedIndex = Number(window.localStorage.getItem('text-size'));
+			return Number.isInteger(storedIndex) && storedIndex >= 0 && storedIndex < TEXT_SCALES.length ? storedIndex : 0;
+		} catch {
+			return 0;
+		}
 	});
 
 	useEffect(() => {
 		document.documentElement.style.setProperty('--text-scale', String(TEXT_SCALES[sizeIndex]));
-		window.localStorage.setItem('text-size', String(sizeIndex));
+		try {
+			window.localStorage.setItem('text-size', String(sizeIndex));
+		} catch {
+			// The preference still applies for the current page.
+		}
 	}, [sizeIndex]);
 
 	return (
