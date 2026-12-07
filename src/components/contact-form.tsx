@@ -111,7 +111,7 @@ const ContactForm = (props: ContactFormProps) => {
 					{tr(draftMode ? 'Open email draft' : 'Send message')}
 				</Button>
 
-				{draftMode && !email && <p>{tr('Email drafts are unavailable until a public inbox is configured')}</p>}
+				{draftMode && !email && <p>{tr('Email drafts are unavailable until a public inbox is configured.')}</p>}
 			</div>
 
 			<p role='status'>{submitted && tr('Thanks for your message. Your demo submission is complete.')}</p>
