@@ -1,4 +1,5 @@
 import WoodlandMap from '@/assets/img/maps/woodland-map.png';
+import WoodlandMapPreview from '@/assets/img/maps/woodland-map.webp';
 import { Button, Card, PageHero, SectionHeader } from '@/components';
 import { PAGE_SHELL, SECTION_CARD_GRID, SECTION_CTA, SECTION_PANEL, VISIT_ESSENTIALS } from '@/constants';
 import { useTranslation } from '@/contexts';
@@ -32,7 +33,7 @@ const VisitPage = () => {
 					</div>
 
 					<figure className='min-w-0 overflow-hidden rounded-3xl border border-forest-800/10 bg-cream-50 dark:border-cream-300/20 dark:bg-forest-800'>
-						<img src={WoodlandMap} alt={tr('Illustrated map with a yellow loop through the woodland, starting near the church and passing a well, birch grove, wetland and dock.')} width={1254} height={1254} decoding='async' className='aspect-square w-full bg-white object-contain' />
+						<img loading='lazy' src={WoodlandMapPreview} alt={tr('Illustrated map with a yellow loop through the woodland, starting near the church and passing a well, birch grove, wetland and dock.')} width={1254} height={1254} decoding='async' className='aspect-square w-full bg-white object-contain' />
 					</figure>
 				</div>
 			</section>

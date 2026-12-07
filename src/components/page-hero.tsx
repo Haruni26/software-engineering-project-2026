@@ -1,4 +1,4 @@
-import ExploreHeroImage from '@/assets/img/background.png';
+import ExploreHeroImage from '@/assets/img/background.webp';
 import { PAGE_SHELL } from '@/constants';
 import { useEffect, useId, useRef, type FC } from 'react';
 
@@ -79,7 +79,7 @@ const PageHero: FC<PageHeroProps> = ({ title, description, backgroundImage = Exp
 		<section ref={heroRef} className='relative isolate min-h-64 sm:min-h-72 flex items-center justify-center bg-forest-800 overflow-hidden' aria-labelledby={titleId}>
 			{backgroundImage && (
 				<>
-					<img ref={backgroundRef} className='absolute inset-0 -z-30 select-none size-full origin-center object-cover object-center will-change-transform' src={backgroundImage} alt={title} />
+					<img fetchPriority='high' decoding='async' ref={backgroundRef} className='absolute inset-0 -z-30 select-none size-full origin-center object-cover object-center will-change-transform' src={backgroundImage} alt={title} />
 					<div className='absolute inset-0 -z-20 select-none bg-black/60' aria-hidden='true' />
 				</>
 			)}

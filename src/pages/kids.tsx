@@ -1,4 +1,4 @@
-import KidsImage from '@/assets/img/kids-zone.png';
+import KidsImage from '@/assets/img/kids-zone.webp';
 import { Button, Card, PageHero, SectionHeader } from '@/components';
 import { ANIMAL_QUIZ_QUESTIONS, KIDS_ACTIVITIES, NATURE_PAIRS, PAGE_SHELL, SECTION_CARD_GRID, SECTION_PANEL, SHUFFLED_HOMES, TREE_STORIES } from '@/constants';
 import { useTranslation } from '@/contexts';
@@ -36,7 +36,7 @@ const KidsPage = () => {
 				<div className={SECTION_PANEL}>
 					<div className='flex items-center justify-between gap-4'>
 						<SectionHeader id='activities-heading' eyebrow='Little explorers welcome' title='Pick an adventure' />
-						<img src={KidsImage} alt='' className='size-20 shrink-0 object-contain sm:size-28' />
+						<img loading='lazy' decoding='async' src={KidsImage} alt='' className='size-20 shrink-0 object-contain sm:size-28' />
 					</div>
 
 					<ul className={`${SECTION_CARD_GRID} rounded-4xl bg-forest-800 p-3 shadow-xl dark:bg-cream-300 sm:p-5`}>
@@ -141,7 +141,7 @@ const NatureMatchingPage = () => {
 										setSelected(animal);
 										setFeedback('');
 									}}>
-									<img src={image} alt='' className='aspect-video w-full object-cover' />
+									<img loading='lazy' decoding='async' src={image} alt='' className='aspect-video w-full object-cover' />
 
 									<span className='flex min-h-10 items-center justify-between gap-1 px-2 py-1.5 sm:px-3'>
 										{tr(animal)}
