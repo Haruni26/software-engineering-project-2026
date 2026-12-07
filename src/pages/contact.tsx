@@ -5,7 +5,8 @@ import { useTranslation } from '@/contexts';
 import { cn } from '@/lib';
 import { Mail } from 'lucide-react';
 
-const contactEmail = 'contact@woodland.example';
+const publicInbox = import.meta.env.VITE_CONTACT_EMAIL?.trim();
+const contactEmail = publicInbox || 'contact@woodland.example';
 
 const ContactPage = () => {
 	const { tr } = useTranslation();
@@ -22,9 +23,9 @@ const ContactPage = () => {
 
 					<p className='mt-3'>{tr('Send a question about the conservation area or share feedback about this website.')}</p>
 					<p className='mt-3 break-all'>{contactEmail}</p>
-					<p className='mt-3'>{tr('This is a demo form. Messages stay in your browser and are never sent.')}</p>
+					<p className='mt-3'>{tr(publicInbox ? 'Review and send your message in your email app.' : 'This is a demo form. Messages stay in your browser and are never sent.')}</p>
 
-					<ContactForm />
+					<ContactForm {...(publicInbox ? { email: publicInbox } : {})} />
 				</section>
 			</div>
 		</main>

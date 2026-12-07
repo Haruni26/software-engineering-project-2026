@@ -13,13 +13,21 @@ const fields = [
 
 const fieldClasses = 'w-full px-3 py-2 rounded-lg border border-forest-800/25 bg-cream-50 text-base text-forest-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-700 aria-invalid:border-forest-950 aria-invalid:border-2 dark:border-cream-300/25 dark:bg-forest-800 dark:text-cream-50 dark:focus-visible:outline-cream-300 dark:aria-invalid:border-cream-300';
 
-const ContactForm = () => {
+type ContactFormProps = {
+	email?: string;
+	onOpenDraft?: (href: string) => void;
+};
+
+const ContactForm = (props: ContactFormProps) => {
+	const { email, onOpenDraft } = props;
+	const draftMode = 'email' in props;
 	const { tr } = useTranslation();
 	const [submitted, setSubmitted] = useState(false);
 	const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string[]>>>({});
 
 	const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
+		if (draftMode && !email) return;
 
 		setSubmitted(false);
 
@@ -41,6 +49,15 @@ const ContactForm = () => {
 		}
 
 		setErrors({});
+
+		if (email) {
+			const { name, email: replyEmail, subject, message } = result.data;
+			const body = `${message}\r\n\r\n${tr('From:')} ${name}\r\n${tr('Reply email:')} ${replyEmail}`;
+			const href = `mailto:${email}?subject=${encodeURIComponent(subject.replace(/[\r\n]/g, ' '))}&body=${encodeURIComponent(body)}`;
+			if (onOpenDraft) onOpenDraft(href);
+			else window.location.href = href;
+			return;
+		}
 
 		form.reset();
 		setSubmitted(true);
@@ -79,9 +96,10 @@ const ContactForm = () => {
 			})}
 
 			<div className='flex flex-col items-start gap-2'>
-				<Button type='submit' size='lg'>
-					{tr('Send message')}
+				<Button type='submit' size='lg' disabled={draftMode && !email}>
+					{tr(draftMode ? 'Open email draft' : 'Send message')}
 				</Button>
+				{draftMode && !email && <p>{tr('Email drafts are unavailable until a public inbox is configured.')}</p>}
 			</div>
 			<p role='status'>{submitted && tr('Thanks for your message. Your demo submission is complete.')}</p>
 		</form>
