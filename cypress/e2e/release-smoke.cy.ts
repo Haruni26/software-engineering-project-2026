@@ -52,7 +52,12 @@ describe('Woodland presentation smoke tests', () => {
 
 	it('completes and resets Nature Matching', () => {
 		cy.visit('/kids/nature-matching');
-		for (const [animal, habitat] of [['Barred owl', 'Hollow tree'], ['River otter', 'Stream'], ['Snowshoe hare', 'Forest floor'], ['Spring peeper', 'Wetland']]) {
+		for (const [animal, habitat] of [
+			['Barred owl', 'Hollow tree'],
+			['River otter', 'Stream'],
+			['Snowshoe hare', 'Forest floor'],
+			['Spring peeper', 'Wetland'],
+		]) {
 			cy.contains('button', animal).click();
 			cy.contains('button', habitat).click();
 		}
@@ -63,7 +68,11 @@ describe('Woodland presentation smoke tests', () => {
 
 	it('scores and resets the Animal Quiz', () => {
 		cy.visit('/kids/animal-quiz');
-		for (const [answer, next] of [['Pileated woodpecker', 'Next question'], ['River otter', 'Next question'], ['Snowshoe hare', 'See results']]) {
+		for (const [answer, next] of [
+			['Pileated woodpecker', 'Next question'],
+			['River otter', 'Next question'],
+			['Snowshoe hare', 'See results'],
+		]) {
 			cy.contains('button', answer).click();
 			cy.contains('button', next).click();
 		}
@@ -74,11 +83,14 @@ describe('Woodland presentation smoke tests', () => {
 
 	it('points both map controls to the published image', () => {
 		cy.visit('/visit');
-		cy.contains('a', 'Open full-size map').should('have.attr', 'target', '_blank').invoke('attr', 'href').then((url) => {
-			expect(url).to.be.a('string');
-			cy.contains('a', 'Download map').should('have.attr', 'href', url);
-			cy.contains('a', 'Download map').should('have.attr', 'download', 'woodland-map.png');
-			cy.request(url!).its('headers.content-type').should('include', 'image/png');
-		});
+		cy.contains('a', 'Open full-size map')
+			.should('have.attr', 'target', '_blank')
+			.invoke('attr', 'href')
+			.then((url) => {
+				expect(url).to.be.a('string');
+				cy.contains('a', 'Download map').should('have.attr', 'href', url);
+				cy.contains('a', 'Download map').should('have.attr', 'download', 'woodland-map.png');
+				cy.request(url!).its('headers.content-type').should('include', 'image/png');
+			});
 	});
 });

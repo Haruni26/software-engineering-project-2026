@@ -40,11 +40,13 @@ describe('REQ-SEC-05: contact form validation', () => {
 		});
 
 		cy.get('form').should('exist');
-		submit().should('not.be.disabled').then(($button) => {
-			if ($button.is(':disabled')) {
-				throw new Error('No public inbox configured. Run the dev server with VITE_CONTACT_EMAIL set.');
-			}
-		});
+		submit()
+			.should('not.be.disabled')
+			.then(($button) => {
+				if ($button.is(':disabled')) {
+					throw new Error('No public inbox configured. Run the dev server with VITE_CONTACT_EMAIL set.');
+				}
+			});
 	});
 
 	it('reports an empty required field within 1 second', () => {

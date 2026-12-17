@@ -114,13 +114,15 @@ describe('ContactForm', () => {
 		submit().click();
 
 		cy.get('@openDraft').should('have.been.calledOnce');
-		cy.get('@openDraft').its('firstCall.args.0').then((href: string) => {
-			expect(href).to.not.match(/[\r\n]/);
+		cy.get('@openDraft')
+			.its('firstCall.args.0')
+			.then((href: string) => {
+				expect(href).to.not.match(/[\r\n]/);
 
-			const params = new URL(href).searchParams;
-			expect(params.get('subject')).to.not.match(/[\r\n]/);
-			expect([...params.keys()]).to.deep.equal(['subject', 'body']);
-		});
+				const params = new URL(href).searchParams;
+				expect(params.get('subject')).to.not.match(/[\r\n]/);
+				expect([...params.keys()]).to.deep.equal(['subject', 'body']);
+			});
 	});
 
 	it('does nothing at all when no public inbox is configured', () => {
