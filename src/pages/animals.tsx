@@ -1,5 +1,5 @@
 import { ANIMAL_HABITATS, PAGE_SHELL, WILDLIFE_VISITOR_TIPS } from '@/constants';
-import { Card, PageHero, SectionHeader } from '@/components';
+import { Button, Card, PageHero, SectionHeader } from '@/components';
 import { useTranslation } from '@/contexts';
 import { cn } from '@/lib';
 import { PawPrint } from 'lucide-react';
@@ -54,6 +54,9 @@ const AnimalsPage = () => {
 							</li>
 						))}
 					</ul>
+					<div>
+						<Button to='/trees' variant='secondary'>{tr('Explore trees')}</Button>
+					</div>
 				</div>
 			</section>
 		</main>

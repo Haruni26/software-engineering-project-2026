@@ -31,8 +31,7 @@ describe('AnimalsPage', () => {
 		}
 	});
 
-	// The shared site navigation has a Trees link, but the current page has no inline Trees link.
-	it.skip('links from the Animals page body to /trees (planned link missing)', () => {
-		cy.get('main a[href="/trees"]').should('be.visible');
+	it('links from the Animals page body to /trees', () => {
+		cy.contains('main a', 'Explore trees').should('be.visible').and('have.attr', 'href', '/trees');
 	});
 });

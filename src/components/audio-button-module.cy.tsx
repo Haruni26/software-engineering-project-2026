@@ -46,6 +46,7 @@ function mountButton(overrides: Partial<AudioState> = {}) {
 				},
 			}}>
 				<TranslationProvider>
+					<button type='button'>Keyboard starting point</button>
 					<AudioButton text={text} translations={translations} sources={sources} />
 				</TranslationProvider>
 			</AudioContext.Provider>
@@ -68,11 +69,23 @@ describe('AudioButton (isolated module)', () => {
 		button().focus().should('be.focused');
 	});
 
-	// Headless Cypress did not dispatch an activating Enter press in this fixture.
-	it.skip('activates the enabled button using Enter (native key dispatch unverified)', () => {
+	it('tabs to the enabled button and activates it using Enter', () => {
 		mountButton();
-		button().focus().should('be.focused');
-		cy.press(Cypress.Keyboard.Keys.ENTER);
+		cy.contains('button', 'Keyboard starting point').click().should('be.focused');
+		cy.press(Cypress.Keyboard.Keys.TAB);
+		button().should('be.focused');
+		// Supply the Enter character so Chromium invokes the native button action.
+		cy.then(async () => {
+			const key = { key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 };
+			await Cypress.automation('remote:debugger:protocol', {
+				command: 'Input.dispatchKeyEvent',
+				params: { ...key, type: 'keyDown', text: '\r', unmodifiedText: '\r' },
+			});
+			await Cypress.automation('remote:debugger:protocol', {
+				command: 'Input.dispatchKeyEvent',
+				params: { ...key, type: 'keyUp' },
+			});
+		});
 		cy.get('@play').should('have.been.calledOnce');
 	});
 
