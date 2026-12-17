@@ -424,5 +424,5 @@ const useAudio = () => {
 };
 
 // eslint-disable-next-line react-refresh/only-export-components
-export { AudioProvider, useAudio };
+export { AudioContext, AudioProvider, useAudio };
 export type { AudioSourcesType, AudioStatusType, LanguageType, TranslationsType };
